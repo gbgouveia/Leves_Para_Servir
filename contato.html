@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre em contato com o Leves para Servir. Envie sua mensagem, tire dúvidas sobre a Jornada dos 40 Dias ou sobre nossos suplementos.">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://levesparaservir.com.br/contato.html">
+  <meta property="og:title" content="Fale Conosco | Leves para Servir">
+  <meta property="og:description" content="Estamos aqui para ouvir você. Entre em contato por WhatsApp, Instagram, e-mail ou pelo nosso formulário.">
+  <meta property="og:image" content="assets/images/hero.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/creatina.png">
+  
+  <title>Fale Conosco | Leves para Servir</title>
+
+  <!-- Google Fonts & Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  
+  <!-- JavaScript Principal -->
+  <script type="module" src="assets/js/main.js" defer></script>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contato Leves para Servir",
+      "description": "Canais de atendimento ao cliente, formulário de e-mail e redes sociais para o Leves para Servir.",
+      "url": "https://levesparaservir.com.br/contato.html"
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Página inicial Leves para Servir">
+        <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+        Leves para Servir
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="sobre.html" class="nav-link">O Movimento</a></li>
+          <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+          <li><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
+          <!-- Ícone preenchido via JS -->
+        </button>
+        <a href="index.html#checkin-section" class="btn btn-primary btn-sm">Meu Check-in</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTACT HERO -->
+  <section class="about-hero">
+    <div class="container">
+      <h1>Entre em Contato Conosco</h1>
+      <p>Estamos prontas para acolher sua história, responder suas dúvidas ou ouvir seu testemunho de transformação.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT GRID & FORM -->
+  <section class="bg-white" style="padding-top: 50px;">
+    <div class="container contact-grid">
+      
+      <!-- Coluna Esquerda: Informações de Contato -->
+      <div class="contact-info-panel gsap-reveal">
+        <h2>Canais de Atendimento</h2>
+        <p>Escolha a forma mais confortável para você conversar com a nossa equipe. Será uma alegria te ouvir.</p>
+        
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5511999999999" target="_blank" class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contact-card-text">
+            <h4>WhatsApp Direct</h4>
+            <p>Clique para iniciar uma conversa imediata.</p>
+            <strong style="color: var(--gold-dark); font-size: 0.95rem;">+55 (11) 99999-9999</strong>
+          </div>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://instagram.com" target="_blank" class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+          <div class="contact-card-text">
+            <h4>Instagram Oficial</h4>
+            <p>Siga-nos para meditações diárias e novidades.</p>
+            <strong style="color: var(--gold-dark); font-size: 0.95rem;">@levesparaservir</strong>
+          </div>
+        </a>
+
+        <!-- E-mail -->
+        <a href="mailto:contato@levesparaservir.com.br" class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div class="contact-card-text">
+            <h4>E-mail de Contato</h4>
+            <p>Escreva para parcerias ou suporte de compras.</p>
+            <strong style="color: var(--gold-dark); font-size: 0.95rem;">contato@levesparaservir.com.br</strong>
+          </div>
+        </a>
+      </div>
+
+      <!-- Coluna Direita: Formulário de Mensagem -->
+      <div class="contact-form-panel gsap-reveal">
+        <h3>Escreva para Nós</h3>
+        <p style="margin-bottom: 30px;">Preencha o formulário abaixo e retornaremos por e-mail ou WhatsApp em até 24 horas úteis.</p>
+        
+        <form id="contact-form">
+          <div class="form-grid">
+            <div class="input-text-group">
+              <label for="form-name">Seu Nome Completo</label>
+              <input type="text" id="form-name" required placeholder="Insira seu nome">
+            </div>
+
+            <div class="input-text-group">
+              <label for="form-email">Seu E-mail</label>
+              <input type="email" id="form-email" required placeholder="email@dominio.com" style="width: 100%; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid rgba(135, 159, 132, 0.2); font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: var(--transition-fast);">
+            </div>
+
+            <div class="input-text-group form-group-full">
+              <label for="form-phone">Seu WhatsApp (opcional)</label>
+              <input type="text" id="form-phone" placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="input-text-group form-group-full">
+              <label for="form-message">Sua Mensagem</label>
+              <textarea id="form-message" rows="5" required placeholder="Digite aqui sua dúvida, comentário ou relato de testemunho..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary text-center" style="width: 100%;">Enviar Mensagem</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="margin-bottom: 15px;">
+            <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+            Leves para Servir
+          </a>
+          <p>Mordomia e autocuidado integral para mulheres que amam e servem ao Senhor.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sobre.html">O Movimento</a></li>
+            <li><a href="produtos.html">Nossos Produtos</a></li>
+            <li><a href="contato.html">Fale Conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Links Úteis</h4>
+          <ul>
+            <li><a href="index.html#checkin-section">Diário de Hábitos</a></li>
+            <li><a href="index.html#jornada-section">Jornada 40 Dias</a></li>
+            <li><a href="produtos.html?id=creatina">Creatina Pura</a></li>
+            <li><a href="produtos.html?id=levedo">Levedo de Cerveja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Meditação Diária</h4>
+          <div class="footer-verse-card">
+            <blockquote>"O meu corpo e o meu coração poderão fraquejar, mas Deus é a força do meu coração e a minha herança para sempre."</blockquote>
+            <cite>Salmo 73:26</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Leves para Servir. Todos os direitos reservados. Cuidando do templo do Espírito Santo.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Acessar Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" class="social-link" aria-label="Contato via WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="mailto:contato@levesparaservir.com.br" class="social-link" aria-label="Enviar E-mail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp bubble -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20projeto%20Leves%20para%20Servir." target="_blank" class="whatsapp-bubble" aria-label="Chamar no WhatsApp" title="Fale Conosco">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+</body>
+</html>

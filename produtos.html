@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nossos produtos premium Leves para Servir. Nutrição celular de alta qualidade com Creatina Monohidratada Pura e Levedo de Cerveja.">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://levesparaservir.com.br/produtos.html">
+  <meta property="og:title" content="Produtos Premium | Leves para Servir">
+  <meta property="og:description" content="Desenvolvidos para dar força e vitalidade à mulher cristã. Conheça nossa Creatina Pura e Levedo de Cerveja.">
+  <meta property="og:image" content="assets/images/creatina.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/creatina.png">
+  
+  <title>Produtos Premium | Leves para Servir</title>
+
+  <!-- Google Fonts & Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  
+  <!-- JavaScript Principal -->
+  <script type="module" src="assets/js/main.js" defer></script>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Catálogo de Produtos Leves para Servir",
+      "description": "Suplementação nutricional limpa e premium para a rotina diária feminina.",
+      "url": "https://levesparaservir.com.br/produtos.html"
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Página inicial Leves para Servir">
+        <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+        Leves para Servir
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="sobre.html" class="nav-link">O Movimento</a></li>
+          <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+          <li><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
+          <!-- Ícone preenchido via JS -->
+        </button>
+        <a href="index.html#checkin-section" class="btn btn-primary btn-sm">Meu Check-in</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATALOG HERO -->
+  <section class="about-hero">
+    <div class="container">
+      <h1>Nossa Linha de Nutrição Celular</h1>
+      <p>Suplementos alimentares selecionados por sua pureza e eficácia histórica, criados para dar sustentação física à sua jornada de serviço.</p>
+    </div>
+  </section>
+
+  <!-- VITRINE DE PRODUTOS (RENDERIZAÇÃO DINÂMICA VIA JS) -->
+  <section class="bg-white" style="padding-top: 50px;">
+    <div class="container">
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- Renderizado dinamicamente por catalog.js -->
+        <p class="text-center" style="grid-column: 1 / -1;">Carregando produtos...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSSO COMPROMISSO DE QUALIDADE -->
+  <section class="bg-off-white gsap-reveal">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 50px;">
+        <h2>Nosso Padrão de Pureza</h2>
+        <p>Acreditamos que cuidar do templo exige ingredientes limpos, rastreáveis e seguros.</p>
+      </div>
+
+      <div class="pillar-grid">
+        <!-- Ponto 1 -->
+        <div class="pillar-card" style="padding: 30px;">
+          <div class="pillar-icon" style="width: 50px; height: 50px; margin-bottom: 15px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58 0 8a7 7 0 0 1-8 10Z"/><path d="M9.8 6.1C7.8 8.1 7 11 8.4 13.8"/></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; margin-bottom: 10px;">100% Puros</h3>
+          <p style="font-size: 0.88rem; margin: 0;">Livre de corantes, conservantes sintéticos, maltodextrina ou açúcares ocultos. Apenas o princípio ativo puro.</p>
+        </div>
+
+        <!-- Ponto 2 -->
+        <div class="pillar-card" style="padding: 30px;">
+          <div class="pillar-icon" style="width: 50px; height: 50px; margin-bottom: 15px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Testado em Lote</h3>
+          <p style="font-size: 0.88rem; margin: 0;">Matéria-prima com laudo de pureza e controle microbiológico rigoroso, garantindo segurança alimentar total.</p>
+        </div>
+
+        <!-- Ponto 3 -->
+        <div class="pillar-card" style="padding: 30px;">
+          <div class="pillar-icon" style="width: 50px; height: 50px; margin-bottom: 15px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Fórmula Gentil</h3>
+          <p style="font-size: 0.88rem; margin: 0;">Suplementação pensada para não sobrecarregar o estômago e respeitar o equilíbrio metabólico da mulher.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="margin-bottom: 15px;">
+            <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+            Leves para Servir
+          </a>
+          <p>Mordomia e autocuidado integral para mulheres que amam e servem ao Senhor.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sobre.html">O Movimento</a></li>
+            <li><a href="produtos.html">Nossos Produtos</a></li>
+            <li><a href="contato.html">Fale Conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Links Úteis</h4>
+          <ul>
+            <li><a href="index.html#checkin-section">Diário de Hábitos</a></li>
+            <li><a href="index.html#jornada-section">Jornada 40 Dias</a></li>
+            <li><a href="produtos.html?id=creatina">Creatina Pura</a></li>
+            <li><a href="produtos.html?id=levedo">Levedo de Cerveja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Meditação Diária</h4>
+          <div class="footer-verse-card">
+            <blockquote>"O meu corpo e o meu coração poderão fraquejar, mas Deus é a força do meu coração e a minha herança para sempre."</blockquote>
+            <cite>Salmo 73:26</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Leves para Servir. Todos os direitos reservados. Cuidando do templo do Espírito Santo.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Acessar Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" class="social-link" aria-label="Contato via WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="mailto:contato@levesparaservir.com.br" class="social-link" aria-label="Enviar E-mail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp bubble -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20projeto%20Leves%20para%20Servir." target="_blank" class="whatsapp-bubble" aria-label="Chamar no WhatsApp" title="Fale Conosco">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+</body>
+</html>

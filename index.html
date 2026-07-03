@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Movimento Leves para Servir. Cuidando do corpo, das emoções e da vida espiritual para servir com alegria. Desenvolvimento saudável para mulheres cristãs.">
+  <meta name="keywords" content="cristã, saúde da mulher, espiritualidade, bem-estar, hábitos, jornada 40 dias, autocuidado cristão, devocional">
+  <meta name="author" content="Leves para Servir">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://levesparaservir.com.br/">
+  <meta property="og:title" content="Leves para Servir - Saúde, Emoções e Espiritualidade Feminina">
+  <meta property="og:description" content="Um jardim tranquilo para o seu autocuidado. Cuidando do corpo que Deus te confiou para servir melhor.">
+  <meta property="og:image" content="assets/images/hero.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://levesparaservir.com.br/">
+  <meta property="twitter:title" content="Leves para Servir">
+  <meta property="twitter:description" content="Cuidando do corpo, das emoções e da vida espiritual de forma leve e bíblica.">
+  <meta property="twitter:image" content="assets/images/hero.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/creatina.png">
+  
+  <title>Leves para Servir | Início</title>
+
+  <!-- Google Fonts & Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  
+  <!-- JavaScript Principal -->
+  <script type="module" src="assets/js/main.js" defer></script>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Leves para Servir",
+      "url": "https://levesparaservir.com.br",
+      "logo": "https://levesparaservir.com.br/assets/images/creatina.png",
+      "description": "Um movimento voltado para o cuidado integral de mulheres cristãs: espírito, emoções e corpo.",
+      "sameAs": [
+        "https://www.instagram.com/levesparaservir"
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Leves para Servir",
+      "url": "https://levesparaservir.com.br"
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Página inicial Leves para Servir">
+        <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+        Leves para Servir
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="sobre.html" class="nav-link">O Movimento</a></li>
+          <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+          <li><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
+          <!-- Ícone preenchido via JS -->
+        </button>
+        <a href="#checkin-section" class="btn btn-primary btn-sm">Meu Check-in</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-bg-image">
+      <img src="assets/images/hero.png" alt="Mulher caminhando em um jardim tranquilo sob luz solar suave" fetchpriority="high">
+    </div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>Leves para Servir</h1>
+        <p class="subtitle">Cuidando do corpo, das emoções e da vida espiritual para servir a Deus, à família e ao próximo com alegria.</p>
+        <div class="hero-actions">
+          <a href="#jornada-section" class="btn btn-primary">Começar minha Jornada</a>
+          <a href="produtos.html" class="btn btn-secondary">Conhecer os Produtos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE RESUMO -->
+  <section class="about-section gsap-reveal">
+    <div class="container about-grid">
+      <div class="about-image-wrapper">
+        <img src="assets/images/hero.png" alt="Mulher contemplando a natureza calma" loading="lazy">
+      </div>
+      <div class="about-content">
+        <h2 class="with-subtitle">O Propósito do Movimento</h2>
+        <p>Não estamos aqui para vender padrões estéticos inalcançáveis ou treinos extenuantes. O Leves para Servir é um porto seguro para mulheres que desejam viver em plenitude o plano do Criador.</p>
+        <p>Entendemos que cuidar do corpo é um ato de adoração, mordomia e amor. Cuidar de si é o primeiro passo para ter a energia, paciência e força de que você precisa para abençoar quem está ao seu redor.</p>
+        
+        <div class="about-bullets">
+          <div class="about-bullet-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11 2 2 4-4"/></svg>
+            <div class="about-bullet-text">
+              <h4>Saúde Real</h4>
+              <p>Nutrir e fortalecer o corpo de maneira gentil e nutritiva.</p>
+            </div>
+          </div>
+          <div class="about-bullet-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-handshake"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.8.8 2.1 1 2.96.44l.8-.52"/></svg>
+            <div class="about-bullet-text">
+              <h4>Equilíbrio</h4>
+              <p>Mente em paz com Deus e consigo mesma.</p>
+            </div>
+          </div>
+          <div class="about-bullet-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-square"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <div class="about-bullet-text">
+              <h4>Domínio Próprio</h4>
+              <p>O fruto do Espírito guiando suas escolhas cotidianas.</p>
+            </div>
+          </div>
+          <div class="about-bullet-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <div class="about-bullet-text">
+              <h4>Disposição</h4>
+              <p>Vitalidade para viver seu chamado de serviço e amor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OS 4 PILARES -->
+  <section class="bg-off-white">
+    <div class="container">
+      <div class="section-header">
+        <h2>Os Quatro Pilares da Jornada</h2>
+        <p>Cuidar de todas as dimensões da vida é essencial para se tornar leve para servir.</p>
+      </div>
+
+      <div class="pillar-grid">
+        <!-- Pilar Espírito -->
+        <article class="pillar-card">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3>🌱 Espírito</h3>
+          <ul>
+            <li>Leitura Bíblica Diária</li>
+            <li>Oração Constante</li>
+            <li>Prática da Gratidão</li>
+          </ul>
+        </article>
+
+        <!-- Pilar Emoções -->
+        <article class="pillar-card">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v14"/></svg>
+          </div>
+          <h3>❤️ Emoções</h3>
+          <ul>
+            <li>Organização de Sentimentos</li>
+            <li>Autoconhecimento</li>
+            <li>Equilíbrio e Inteligência Emocional</li>
+          </ul>
+        </article>
+
+        <!-- Pilar Corpo -->
+        <article class="pillar-card">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>💪 Corpo</h3>
+          <ul>
+            <li>Alimentação Saudável e Consciente</li>
+            <li>Hidratação Adequada (Água)</li>
+            <li>Movimento Diário & Sono Reparador</li>
+          </ul>
+        </article>
+
+        <!-- Pilar Propósito -->
+        <article class="pillar-card">
+          <div class="pillar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3>🎯 Propósito</h3>
+          <ul>
+            <li>Servir com Excelência</li>
+            <li>Cuidar da Família</li>
+            <li>Cumprimento do seu Chamado</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JORNADA DOS 40 DIAS -->
+  <section id="jornada-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>A Jornada dos 40 Dias</h2>
+        <p>A transformação sustentável acontece passo a passo, construindo hábitos fundamentados na fé.</p>
+      </div>
+
+      <div class="timeline">
+        <!-- Fase 1 -->
+        <div class="timeline-item left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="day-badge">Dias 01 - 10</span>
+            <h4>Criar Hábitos Básicos</h4>
+            <p>Construir a base. Acordar, hidratar-se, ler a Bíblia e dedicar os primeiros minutos do dia à oração. Pequenos atos repetidos com constância geram novos caminhos neurais e paz interior.</p>
+          </div>
+        </div>
+
+        <!-- Fase 2 -->
+        <div class="timeline-item right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="day-badge">Dias 11 - 20</span>
+            <h4>Mapear Dificuldades</h4>
+            <p>Identificar os gatilhos emocionais que sabotam o autocuidado, como estresse e ansiedade. Aprender a levar os pensamentos cativos a Cristo, agindo sob domínio próprio.</p>
+          </div>
+        </div>
+
+        <!-- Fase 3 -->
+        <div class="timeline-item left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="day-badge">Dias 21 - 30</span>
+            <h4>Registrar Aprendizados</h4>
+            <p>Consolidar o aprendizado em um diário diário. Entender como a flutuação do sono, humor e alimentação afetam diretamente a sua paciência e capacidade de servir a família.</p>
+          </div>
+        </div>
+
+        <!-- Fase 4 -->
+        <div class="timeline-item right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="day-badge">Dias 31 - 40</span>
+            <h4>Cuidar do Templo de Deus</h4>
+            <p>Integrar o cuidado físico com a vida espiritual. Celebrar a transformação e sentir-se profundamente grata, fortalecida e fisicamente disposta para realizar o seu chamado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRASE MOTIVACIONAL -->
+  <section class="quote-section">
+    <div class="quote-container">
+      <p class="quote-text">"Estou aprendendo a cuidar do corpo que Deus me confiou. Cada pequena escolha é um ato de gratidão ao Senhor. Serei leve para servir."</p>
+      <span class="quote-author">Mantra do Movimento</span>
+    </div>
+  </section>
+
+  <!-- CHECK-IN INTERATIVO -->
+  <section id="checkin-section" class="bg-off-white">
+    <div class="container">
+      <div class="section-header">
+        <h2>Seu Diário de Hábitos</h2>
+        <p>Um espaço interativo para você acompanhar seu progresso diário e cultivar consistência. Seus dados são salvos localmente.</p>
+      </div>
+
+      <div class="checkin-container">
+        <div class="checkin-header-grid">
+          <div>
+            <h3>Check-in Diário</h3>
+            <p style="margin: 0;">Organize o seu dia e registre sua dedicação de espírito, corpo e mente.</p>
+          </div>
+          <div class="checkin-progress-wrapper">
+            <div class="progress-circle-container">
+              <svg width="90" height="90">
+                <circle class="progress-circle-bg" cx="45" cy="45" r="40"/>
+                <circle class="progress-circle-bar" cx="45" cy="45" r="40"/>
+              </svg>
+              <div class="progress-percentage">0%</div>
+            </div>
+            <div style="font-size: 0.9rem; font-weight: 500; color: var(--sage-green-dark);">Progresso do Dia</div>
+          </div>
+        </div>
+
+        <form id="checkin-form">
+          <div class="checkin-grid">
+            <!-- Check-in da Manhã -->
+            <div class="checkin-column">
+              <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sunrise"><path d="M18 22H6"/><path d="m22 18-5.3-5.3"/><path d="M12 2v8"/><path d="m12 2-3 3"/><path d="m12 2 3 3"/><path d="M17 22v-6a5 5 0 0 0-10 0v6"/><path d="M2 18h4"/><path d="M20 18h2"/><path d="m2 18 5.3-5.3"/><path d="m22 22-3-3"/><path d="M5 22 8 19"/></svg>
+                Check-in da Manhã
+              </h3>
+              
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="morning-bible">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Leitura Bíblica Realizada</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="morning-prayer">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Momento de Oração</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="morning-water">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Primeiro copo de água (hidratação)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="morning-food">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Planejamento alimentar traçado</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="morning-move">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Movimento do dia planejado</span>
+                </label>
+              </div>
+
+              <div class="input-text-group">
+                <label for="morning-goal">Objetivo Principal do Dia</label>
+                <input type="text" id="morning-goal" placeholder="Qual o foco de hoje para servir melhor?">
+              </div>
+
+              <div class="input-text-group">
+                <label for="morning-verse">Versículo Inspirador de Hoje</label>
+                <input type="text" id="morning-verse" placeholder="Cole ou escreva o versículo do dia">
+              </div>
+            </div>
+
+            <!-- Check-in da Noite -->
+            <div class="checkin-column">
+              <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon-star"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>
+                Check-in da Noite
+              </h3>
+
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="evening-bible">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Li a Bíblia e refleti</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="evening-prayer">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Orei e entreguei meu dia</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="evening-water">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Bati minha meta de água</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="evening-activity">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Atividade física/Movimento concluído</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="evening-mindful">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Alimentação consciente realizada</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="evening-gratitude-check">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-label">Agradeci ativamente por 3 coisas</span>
+                </label>
+              </div>
+
+              <div class="input-text-group">
+                <label for="evening-learned">O que eu aprendi hoje?</label>
+                <textarea id="evening-learned" rows="2" placeholder="O aprendizado ou reflexão do dia..."></textarea>
+              </div>
+
+              <div class="input-text-group">
+                <label for="evening-gratitude-text">Pelo que sou grata ao Senhor hoje?</label>
+                <textarea id="evening-gratitude-text" rows="2" placeholder="Motivo específico de gratidão..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monitoramento Dinâmico (Sliders) -->
+          <div class="monitoring-card">
+            <h3>Monitoramento Diário de Bem-Estar</h3>
+            <div class="sliders-grid">
+              <!-- Fome -->
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="slider-hunger">Nível de Fome Física</label>
+                  <span class="slider-val" id="val-hunger">5</span>
+                </div>
+                <input type="range" id="slider-hunger" class="slider-input" min="0" max="10" value="5">
+              </div>
+
+              <!-- Energia -->
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="slider-energy">Nível de Energia / Disposição</label>
+                  <span class="slider-val" id="val-energy">5</span>
+                </div>
+                <input type="range" id="slider-energy" class="slider-input" min="0" max="10" value="5">
+              </div>
+
+              <!-- Sono -->
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="slider-sleep">Qualidade do Sono</label>
+                  <span class="slider-val" id="val-sleep">5</span>
+                </div>
+                <input type="range" id="slider-sleep" class="slider-input" min="0" max="10" value="5">
+              </div>
+
+              <!-- Humor -->
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="slider-mood">Estabilidade Emocional / Humor</label>
+                  <span class="slider-val" id="val-mood">5</span>
+                </div>
+                <input type="range" id="slider-mood" class="slider-input" min="0" max="10" value="5">
+              </div>
+
+              <!-- Peso Semanal -->
+              <div class="weight-register">
+                <div class="weight-input-wrapper">
+                  <label for="input-weight"><strong>Registro de Peso Semanal:</strong></label>
+                  <input type="number" step="0.1" id="input-weight" class="input-text-group" style="padding: 10px; width: 110px; margin-bottom: 0;" placeholder="0.0 kg">
+                  <button type="button" id="btn-save-weight" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Registrar</button>
+                </div>
+                <div class="weight-history">
+                  <span style="font-size: 0.85rem; font-weight: 500; color: var(--warm-gray);">Histórico Recente:</span>
+                  <div id="weight-history-container" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <!-- Badge inserida por JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD VERSÍCULO DO DIA -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>Inspiração para a Alma</h2>
+        <p>Um alimento bíblico diário para sustentar sua caminhada com sabedoria e fé.</p>
+      </div>
+      
+      <div class="verse-of-the-day gsap-reveal">
+        <blockquote class="verse-text" id="daily-verse-text">"Carregando o texto..."</blockquote>
+        <cite class="verse-ref" id="daily-verse-ref">Carregando...</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS EM DESTAQUE -->
+  <section class="gsap-reveal">
+    <div class="container">
+      <div class="section-header">
+        <h2>Produtos em Destaque</h2>
+        <p>Nutrição celular de alta qualidade para sustentar suas forças no serviço diário.</p>
+      </div>
+      <div class="catalog-grid" id="featured-products-grid" style="max-width: 800px; margin: 0 auto;">
+        <p class="text-center" style="grid-column: 1 / -1;">Carregando produtos...</p>
+      </div>
+      <div class="text-center" style="margin-top: 40px;">
+        <a href="produtos.html" class="btn btn-secondary">Ver Catálogo Completo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (TESTIMONIALS) -->
+  <section class="bg-off-white gsap-reveal">
+    <div class="container">
+      <div class="section-header">
+        <h2>Depoimentos de Transformação</h2>
+        <p>Relatos de mulheres que abraçaram a leveza e fortaleceram o corpo e a mente para o serviço do Reino.</p>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="pillar-card" style="align-items: flex-start; text-align: left; padding: 35px;">
+          <div style="color: var(--gold); font-size: 2rem; line-height: 1; margin-bottom: 15px;">“</div>
+          <p style="font-style: italic; font-size: 0.95rem; flex-grow: 1;">"A Jornada dos 40 Dias mudou completamente a forma como encaro o cuidado com o meu corpo. Percebi que não era vaidade, mas sim preparação para servir melhor meus filhos e a igreja. Tenho muito mais disposição física hoje!"</p>
+          <div style="border-top: 1px solid var(--beige); width: 100%; padding-top: 15px; margin-top: 15px;">
+            <strong style="color: var(--sage-green-dark); display: block;">Mariana Costa</strong>
+            <span style="font-size: 0.8rem; color: var(--warm-gray);">Mãe e Líder de Ministério</span>
+          </div>
+        </article>
+
+        <article class="pillar-card" style="align-items: flex-start; text-align: left; padding: 35px;">
+          <div style="color: var(--gold); font-size: 2rem; line-height: 1; margin-bottom: 15px;">“</div>
+          <p style="font-style: italic; font-size: 0.95rem; flex-grow: 1;">"O Check-in diário e os suplementos de Creatina e Levedo me deram uma constância que eu nunca tive antes. A minha mente está muito mais calma e minha energia celular está renovada. Recomendo de olhos fechados!"</p>
+          <div style="border-top: 1px solid var(--beige); width: 100%; padding-top: 15px; margin-top: 15px;">
+            <strong style="color: var(--sage-green-dark); display: block;">Beatriz Souza</strong>
+            <span style="font-size: 0.8rem; color: var(--warm-gray);">Professora e Diaconisa</span>
+          </div>
+        </article>
+
+        <article class="pillar-card" style="align-items: flex-start; text-align: left; padding: 35px;">
+          <div style="color: var(--gold); font-size: 2rem; line-height: 1; margin-bottom: 15px;">“</div>
+          <p style="font-style: italic; font-size: 0.95rem; flex-grow: 1;">"Fazer escolhas saudáveis pensando na glória de Deus trouxe uma paz inexplicável. O cansaço crônico que eu sentia desapareceu à medida que eu organizei meus hábitos, alimentação e hidratação. Uma verdadeira renovação."</p>
+          <div style="border-top: 1px solid var(--beige); width: 100%; padding-top: 15px; margin-top: 15px;">
+            <strong style="color: var(--sage-green-dark); display: block;">Carla Mendes</strong>
+            <span style="font-size: 0.8rem; color: var(--warm-gray);">Empreendedora e Voluntária</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (ACCORDION) -->
+  <section class="gsap-reveal">
+    <div class="container">
+      <div class="section-header">
+        <h2>Perguntas Frequentes</h2>
+        <p>Esclareça suas principais dúvidas sobre o movimento e nossa abordagem de cuidado.</p>
+      </div>
+
+      <div class="faq-container">
+        <!-- Item 1 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            O Leves para Servir é um programa de emagrecimento?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Não. O emagrecimento pode ocorrer naturalmente como consequência da adoção de um estilo de vida saudável e equilibrado. No entanto, o nosso foco absoluto é ensinar você a cuidar bem do corpo (o templo do Espírito Santo) e das emoções para que tenha saúde e disposição no cumprimento do seu chamado diário.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Como funciona a Jornada dos 40 Dias?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              A Jornada é uma trilha autoguiada que propõe a mudança gradual de hábitos cotidianos divididos em 4 fases. Com o apoio do Check-in diário no site e hábitos de oração e alimentação, você desenvolve domínio próprio e vitalidade ao longo de 40 dias consecutivos.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Por que vocês vendem Creatina e Levedo de Cerveja?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Selecionamos suplementos alimentares ancestrais e puros que oferecem suporte celular real para a rotina feminina. A Creatina é excelente para dar vigor físico e suporte à atividade cerebral, enquanto o Levedo de Cerveja nutre com as vitaminas essenciais do Complexo B que auxiliam no equilíbrio emocional.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Os dados do meu Check-in diário são compartilhados?
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Não. Prezamos totalmente pela sua privacidade. Todas as informações que você marca nos Check-ins e Sliders são salvas única e exclusivamente no LocalStorage do seu próprio navegador. Nenhum dado é enviado para servidores externos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO SIMPLIFICADO -->
+  <section class="bg-off-white gsap-reveal">
+    <div class="container" style="max-width: 600px;">
+      <div class="contact-form-panel">
+        <h3 class="text-center">Fale Conosco</h3>
+        <p class="text-center" style="margin-bottom: 30px;">Envie uma mensagem e tire suas dúvidas sobre a jornada.</p>
+        
+        <form id="contact-form">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="input-text-group">
+              <label for="form-name">Seu Nome</label>
+              <input type="text" id="form-name" placeholder="Insira seu nome completo" required>
+            </div>
+
+            <div class="input-text-group">
+              <label for="form-email">Seu E-mail</label>
+              <input type="email" id="form-email" placeholder="email@dominio.com" required style="width: 100%; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid rgba(135, 159, 132, 0.2); font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: var(--transition-fast);">
+            </div>
+
+            <div class="input-text-group">
+              <label for="form-phone">Seu WhatsApp (opcional)</label>
+              <input type="text" id="form-phone" placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="input-text-group">
+              <label for="form-message">Como podemos te ajudar?</label>
+              <textarea id="form-message" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary text-center" style="width: 100%; margin-top: 10px;">Enviar Mensagem</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="margin-bottom: 15px;">
+            <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+            Leves para Servir
+          </a>
+          <p>Mordomia e autocuidado integral para mulheres que amam e servem ao Senhor.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sobre.html">O Movimento</a></li>
+            <li><a href="produtos.html">Nossos Produtos</a></li>
+            <li><a href="contato.html">Fale Conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Links Úteis</h4>
+          <ul>
+            <li><a href="#checkin-section">Diário de Hábitos</a></li>
+            <li><a href="#jornada-section">Jornada 40 Dias</a></li>
+            <li><a href="produtos.html?id=creatina">Creatina Pura</a></li>
+            <li><a href="produtos.html?id=levedo">Levedo de Cerveja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Meditação Diária</h4>
+          <div class="footer-verse-card">
+            <blockquote>"O meu corpo e o meu coração poderão fraquejar, mas Deus é a força do meu coração e a minha herança para sempre."</blockquote>
+            <cite>Salmo 73:26</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Leves para Servir. Todos os direitos reservados. Cuidando do templo do Espírito Santo.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Acessar Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" class="social-link" aria-label="Contato via WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="mailto:contato@levesparaservir.com.br" class="social-link" aria-label="Enviar E-mail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp bubble -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20projeto%20Leves%20para%20Servir." target="_blank" class="whatsapp-bubble" aria-label="Chamar no WhatsApp" title="Fale Conosco">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+</body>
+</html>

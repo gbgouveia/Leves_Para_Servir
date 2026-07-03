@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalhes dos produtos premium Leves para Servir. Nutrição celular, pureza garantida e benefícios completos para a saúde feminina.">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="https://levesparaservir.com.br/produto.html">
+  <meta property="og:title" content="Detalhes do Produto | Leves para Servir">
+  <meta property="og:description" content="Adquira produtos de alta qualidade para apoiar seu bem-estar diário e disposição física.">
+  <meta property="og:image" content="assets/images/creatina.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/creatina.png">
+  
+  <title>Detalhes do Produto | Leves para Servir</title>
+
+  <!-- Google Fonts & Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  
+  <!-- JavaScript Principal -->
+  <script type="module" src="assets/js/main.js" defer></script>
+
+  <!-- Schema.org Product Structured Data (será complementado conceitualmente) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "Suplementos Leves para Servir",
+      "image": [
+        "https://levesparaservir.com.br/assets/images/creatina.png",
+        "https://levesparaservir.com.br/assets/images/levedo.png"
+      ],
+      "description": "Suplementação nutricional de alta pureza para mulheres cristãs.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Leves para Servir"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "BRL",
+        "lowPrice": "45.90",
+        "highPrice": "89.90",
+        "offerCount": "2"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Página inicial Leves para Servir">
+        <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+        Leves para Servir
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="sobre.html" class="nav-link">O Movimento</a></li>
+          <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+          <li><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
+          <!-- Ícone preenchido via JS -->
+        </button>
+        <a href="index.html#checkin-section" class="btn btn-primary btn-sm">Meu Check-in</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEÇÃO DETALHE DO PRODUTO (PREENCHIDO DINAMICAMENTE VIA JS) -->
+  <section class="product-detail-section" id="product-detail-container">
+    <div class="container">
+      
+      <div style="margin-bottom: 30px; font-size: 0.9rem;">
+        <a href="produtos.html" style="color: var(--warm-gray);">Catálogo de Produtos</a>
+        <span style="color: var(--sage-green-light); margin: 0 8px;">/</span>
+        <span style="color: var(--sage-green-dark); font-weight: 500;">Detalhes</span>
+      </div>
+
+      <div class="product-detail-grid">
+        
+        <!-- Coluna Esquerda: Imagens -->
+        <div class="product-gallery">
+          <div class="main-product-img">
+            <img id="main-product-image" src="" alt="Imagem do Produto">
+          </div>
+          <div class="product-thumbs" id="product-thumbnails">
+            <!-- Thumbs inseridas via JS -->
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Informações e Compra -->
+        <div class="product-details-content">
+          <span class="product-tagline" id="product-tagline">Tagline</span>
+          <h1 id="product-name">Nome do Produto</h1>
+          
+          <div class="product-details-price" id="product-price">
+            R$ 0,00 <span>/ un</span>
+          </div>
+
+          <p class="product-description" id="product-description" style="font-size: 1rem; margin-bottom: 30px;">
+            Descrição completa do produto.
+          </p>
+
+          <div class="product-details-actions">
+            <button class="btn btn-gold btn-buy" id="btn-detail-buy" style="padding: 16px 36px;">Comprar Agora</button>
+            <a class="btn btn-whatsapp" id="btn-detail-whatsapp" href="#" style="padding: 16px 36px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" style="margin-right: 8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Comprar via WhatsApp
+            </a>
+          </div>
+
+          <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--sage-green-dark);">Benefícios Principais</h3>
+          <ul class="details-benefits-list" id="product-benefits">
+            <!-- Lista inserida por JS -->
+          </ul>
+
+          <h3 style="font-size: 1.5rem; margin-top: 30px; margin-bottom: 10px; color: var(--sage-green-dark);">Modo de Uso Sugerido</h3>
+          <p id="product-usage" style="font-size: 0.95rem; color: var(--warm-gray); line-height: 1.7; margin-bottom: 30px;">
+            Modo de usar.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Tabela Nutricional -->
+      <div class="nutrition-section gsap-reveal">
+        <h3>Tabela Nutricional</h3>
+        <p id="nutrition-serving">Porção recomendada</p>
+        <table class="nutrition-table" id="nutrition-table">
+          <thead>
+            <tr>
+              <th>Nutriente</th>
+              <th>Quantidade por Porção</th>
+              <th>% VD *</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Linhas inseridas por JS -->
+          </tbody>
+        </table>
+        <p style="font-size: 0.75rem; color: var(--warm-gray); margin-top: 15px; margin-bottom: 0;">
+          * % Valores Diários de referência com base em uma dieta de 2.000 kcal ou 8.400 kJ. Seus valores diários podem ser maiores ou menores dependendo de suas necessidades energéticas. ** Valor diário não estabelecido.
+        </p>
+      </div>
+
+      <!-- Produtos Recomendados (Relacionados) -->
+      <div style="margin-top: 100px;" class="gsap-reveal">
+        <h2 style="text-align: center; margin-bottom: 40px;">Você Também Pode Gostar</h2>
+        <div class="catalog-grid" id="related-products-grid" style="max-width: 800px; margin: 0 auto;">
+          <!-- Inserido por JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="margin-bottom: 15px;">
+            <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+            Leves para Servir
+          </a>
+          <p>Mordomia e autocuidado integral para mulheres que amam e servem ao Senhor.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sobre.html">O Movimento</a></li>
+            <li><a href="produtos.html">Nossos Produtos</a></li>
+            <li><a href="contato.html">Fale Conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Links Úteis</h4>
+          <ul>
+            <li><a href="index.html#checkin-section">Diário de Hábitos</a></li>
+            <li><a href="index.html#jornada-section">Jornada 40 Dias</a></li>
+            <li><a href="produtos.html?id=creatina">Creatina Pura</a></li>
+            <li><a href="produtos.html?id=levedo">Levedo de Cerveja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Meditação Diária</h4>
+          <div class="footer-verse-card">
+            <blockquote>"O meu corpo e o meu coração poderão fraquejar, mas Deus é a força do meu coração e a minha herança para sempre."</blockquote>
+            <cite>Salmo 73:26</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Leves para Servir. Todos os direitos reservados. Cuidando do templo do Espírito Santo.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Acessar Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" class="social-link" aria-label="Contato via WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="mailto:contato@levesparaservir.com.br" class="social-link" aria-label="Enviar E-mail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp bubble -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20projeto%20Leves%20para%20Servir." target="_blank" class="whatsapp-bubble" aria-label="Chamar no WhatsApp" title="Fale Conosco">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+</body>
+</html>
