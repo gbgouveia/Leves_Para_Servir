@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acompanhe sua evolução corporal com o avatar dinâmico SVG do Leves para Servir. Visualize sua transformação dia a dia na Jornada dos 40 Dias.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://levesparaservir.com.br/evolucao.html">
+  <meta property="og:title" content="Minha Evolução | Leves para Servir">
+  <meta property="og:description" content="Avatar corporal dinâmico SVG que reflete suas medidas reais. Acompanhe a jornada de 40 dias visualmente.">
+  <meta property="og:image" content="assets/images/hero.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/creatina.png">
+
+  <title>Minha Evolução Corporal | Leves para Servir</title>
+
+  <!-- Google Fonts & Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/evolution.css">
+
+  <!-- GSAP via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- Script Principal -->
+  <script type="module" src="assets/js/main.js" defer></script>
+
+  <!-- Script da Página de Evolução -->
+  <script type="module">
+    import {
+      getAllRecords, saveRecord, deleteRecord,
+      getFirstRecord, getLatestRecord, getClosestRecord,
+      interpolateRecord, getProgressStats, getChartData,
+      getJourneyStartDate, setJourneyStartDate,
+      generateDemoData, formatDate, getTodayDateString
+    } from './assets/js/modules/evolutionData.js';
+
+    import {
+      AVATAR_SVG, initAvatar, animateAvatarToMeasurements,
+      setAvatarToMeasurements, resetAvatarToBase, animateAvatarBetween,
+      calculateBMI, calculateScaleFactors
+    } from './assets/js/modules/bodyAvatar.js';
+
+    import {
+      renderLineChart, renderProgressBars, METRICS_CONFIG
+    } from './assets/js/modules/evolutionChart.js';
+
+    // ── State ─────────────────────────────────────────────────────────────
+    let currentMetric = 'weight';
+    let timelineAvatar = null;
+    let mainAvatar = null;
+    let beforeAvatar = null;
+    let currentAvatar = null;
+
+    // ── Init ──────────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      // Aguarda GSAP carregar
+      setTimeout(() => {
+        initPage();
+      }, 150);
+
+      // Data de hoje no formulário
+      const dateInput = document.getElementById('input-date');
+      if (dateInput) dateInput.value = getTodayDateString();
+
+      // Escuta formulário
+      const form = document.getElementById('measurements-form');
+      if (form) form.addEventListener('submit', handleFormSubmit);
+
+      // Tabs de gráfico
+      document.querySelectorAll('.chart-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentMetric = tab.dataset.metric;
+          updateChart();
+        });
+      });
+
+      // Slider de timeline
+      const slider = document.getElementById('journey-slider');
+      if (slider) {
+        slider.addEventListener('input', handleSliderChange);
+      }
+
+      // Demo data button
+      const demoBtn = document.getElementById('demo-data-btn');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          if (confirm('Isso irá apagar todos os dados atuais e inserir dados de demonstração. Continuar?')) {
+            generateDemoData();
+            initPage();
+            showToastLocal('Dados de demonstração carregados! 🎉', 'success');
+          }
+        });
+      }
+
+      // Limpar dados
+      const clearBtn = document.getElementById('clear-data-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          if (confirm('Tem certeza que deseja apagar todos os registros de evolução?')) {
+            import('./assets/js/modules/evolutionData.js').then(m => {
+              m.clearAllData();
+              initPage();
+              showToastLocal('Dados apagados.', 'info');
+            });
+          }
+        });
+      }
+    });
+
+    // ── Inicializa toda a página ──────────────────────────────────────────
+    function initPage() {
+      const records = getAllRecords();
+      const latest = getLatestRecord();
+      const first = getFirstRecord();
+
+      // Avatar principal
+      const mainContainer = document.getElementById('main-avatar-container');
+      if (mainContainer) {
+        initAvatar(mainContainer);
+        mainAvatar = mainContainer.querySelector('#body-avatar-svg');
+        if (latest) {
+          const m = { ...latest.measurements, weight: latest.weight, height: latest.height };
+          setTimeout(() => animateAvatarToMeasurements(m, { duration: 1.6, ease: 'power3.out', svgRoot: mainContainer }), 200);
+
+          // IMC
+          const bmiData = calculateBMI(latest.weight, latest.height);
+          const bmiEl = document.getElementById('bmi-value');
+          const bmiLabelEl = document.getElementById('bmi-label');
+          if (bmiEl) { bmiEl.textContent = bmiData.imc; bmiEl.style.color = bmiData.color; }
+          if (bmiLabelEl) { bmiLabelEl.textContent = bmiData.category; bmiLabelEl.style.color = bmiData.color; }
+
+          // Badge do dia
+          const dayBadge = document.getElementById('avatar-day-badge');
+          if (dayBadge) dayBadge.textContent = `Dia ${latest.day}`;
+
+          // Stats rápidos
+          document.getElementById('stat-weight').textContent = `${latest.weight} kg`;
+          document.getElementById('stat-waist').textContent = `${latest.measurements.waist} cm`;
+          document.getElementById('stat-hips').textContent = `${latest.measurements.hips} cm`;
+          document.getElementById('stat-days').textContent = records.length;
+        } else {
+          resetAvatarToBase({ svgRoot: mainContainer });
+          // Limpa IMC
+          const bmiEl = document.getElementById('bmi-value');
+          if (bmiEl) { bmiEl.textContent = '—'; bmiEl.style.color = ''; }
+          document.getElementById('bmi-label').textContent = 'Sem dados';
+          document.getElementById('avatar-day-badge').textContent = 'Dia —';
+          document.getElementById('stat-weight').textContent = '—';
+          document.getElementById('stat-waist').textContent = '—';
+          document.getElementById('stat-hips').textContent = '—';
+          document.getElementById('stat-days').textContent = '0';
+        }
+      }
+
+      // Avatar "Antes"
+      const beforeContainer = document.getElementById('before-avatar-container');
+      if (beforeContainer) {
+        initAvatar(beforeContainer);
+        if (first) {
+          const m = { ...first.measurements, weight: first.weight, height: first.height };
+          setTimeout(() => setAvatarToMeasurements(m, { svgRoot: beforeContainer }), 100);
+          document.getElementById('before-date').textContent = formatDate(first.date);
+          document.getElementById('before-weight').textContent = `${first.weight} kg`;
+        } else {
+          resetAvatarToBase({ svgRoot: beforeContainer });
+          document.getElementById('before-date').textContent = 'Sem dados';
+          document.getElementById('before-weight').textContent = '—';
+        }
+      }
+
+      // Avatar "Atual"
+      const currentContainer = document.getElementById('current-avatar-container');
+      if (currentContainer) {
+        initAvatar(currentContainer);
+        if (latest && first && latest.id !== first.id) {
+          const m = { ...latest.measurements, weight: latest.weight, height: latest.height };
+          setTimeout(() => setAvatarToMeasurements(m, { svgRoot: currentContainer }), 100);
+          document.getElementById('current-date').textContent = formatDate(latest.date);
+          document.getElementById('current-weight').textContent = `${latest.weight} kg`;
+        } else if (latest) {
+          const m = { ...latest.measurements, weight: latest.weight, height: latest.height };
+          setTimeout(() => setAvatarToMeasurements(m, { svgRoot: currentContainer }), 100);
+          document.getElementById('current-date').textContent = formatDate(latest.date);
+          document.getElementById('current-weight').textContent = `${latest.weight} kg`;
+        } else {
+          resetAvatarToBase({ svgRoot: currentContainer });
+          document.getElementById('current-date').textContent = 'Sem dados';
+          document.getElementById('current-weight').textContent = '—';
+        }
+      }
+
+      // Métricas de comparação
+      updateComparisonMetrics();
+
+      // Timeline
+      initTimeline();
+
+      // Gráfico
+      updateChart();
+
+      // Histórico
+      updateHistoryList();
+    }
+
+    // ── Formulário de Medidas ─────────────────────────────────────────────
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const date = document.getElementById('input-date').value;
+      if (!date) { showToastLocal('Selecione uma data.', 'warning'); return; }
+
+      const data = {
+        date,
+        weight:  document.getElementById('input-weight').value,
+        height:  document.getElementById('input-height').value,
+        waist:   document.getElementById('input-waist').value,
+        hips:    document.getElementById('input-hips').value,
+        arm:     document.getElementById('input-arm').value,
+        belly:   document.getElementById('input-belly').value,
+        thigh:   document.getElementById('input-thigh').value,
+        notes:   document.getElementById('input-notes').value,
+      };
+
+      if (!data.weight && !data.waist && !data.hips) {
+        showToastLocal('Preencha pelo menos peso, cintura ou quadril.', 'warning');
+        return;
+      }
+
+      const result = saveRecord(data);
+
+      if (result.success) {
+        showToastLocal(`Medidas do Dia ${result.record.day} salvas com sucesso! ✨`, 'success');
+        e.target.reset();
+        document.getElementById('input-date').value = getTodayDateString();
+        initPage();
+      } else {
+        showToastLocal('Erro ao salvar. Tente novamente.', 'error');
+      }
+    }
+
+    // ── Comparação Antes × Atual ──────────────────────────────────────────
+    function updateComparisonMetrics() {
+      const stats = getProgressStats();
+      const container = document.getElementById('comparison-metrics-list');
+      if (!container) return;
+
+      if (!stats) {
+        container.innerHTML = `<div class="history-empty" style="padding:20px;text-align:center;">
+          <p style="font-size:0.85rem;color:var(--warm-gray);">Registre medidas em dois dias diferentes para ver a comparação.</p>
+        </div>`;
+        return;
+      }
+
+      const formatDiff = (val, unit) => {
+        const sign = val < 0 ? '' : (val > 0 ? '+' : '');
+        const cls = val < 0 ? 'positive' : (val > 0 ? 'negative' : '');
+        return `<span class="metric-diff-badge ${cls}">${sign}${val} ${unit}</span>`;
+      };
+
+      const first = getFirstRecord();
+      const latest = getLatestRecord();
+
+      const rows = [
+        { label: '⚖️ Peso',     before: first.weight, current: latest.weight, diff: stats.weightDiff, unit: 'kg' },
+        { label: '📏 Cintura',  before: first.measurements.waist, current: latest.measurements.waist, diff: stats.waistDiff, unit: 'cm' },
+        { label: '🌿 Barriga',  before: first.measurements.belly, current: latest.measurements.belly, diff: stats.bellyDiff, unit: 'cm' },
+        { label: '💜 Quadril',  before: first.measurements.hips, current: latest.measurements.hips, diff: stats.hipsDiff, unit: 'cm' },
+        { label: '🦵 Coxa',     before: first.measurements.thigh, current: latest.measurements.thigh, diff: stats.thighDiff, unit: 'cm' },
+        { label: '💪 Braço',    before: first.measurements.arm, current: latest.measurements.arm, diff: stats.armDiff, unit: 'cm' },
+      ];
+
+      container.innerHTML = rows.map(row => {
+        if (!row.before && !row.current) return '';
+        return `
+          <div class="metric-diff-row">
+            <span class="metric-diff-label">${row.label}</span>
+            <div class="metric-diff-values">
+              ${row.before ? `<span class="metric-before">${row.before} ${row.unit}</span>` : ''}
+              ${row.current ? `<span class="metric-current">${row.current} ${row.unit}</span>` : ''}
+              ${row.diff !== 0 ? formatDiff(row.diff, row.unit) : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      // Stats do painel de progresso
+      document.getElementById('progress-days').textContent = stats.daysElapsed;
+      document.getElementById('progress-weight-diff').textContent =
+        `${stats.weightDiff >= 0 ? '+' : ''}${stats.weightDiff} kg`;
+      document.getElementById('progress-waist-diff').textContent =
+        `${stats.waistDiff >= 0 ? '+' : ''}${stats.waistDiff} cm`;
+    }
+
+    // ── Timeline ──────────────────────────────────────────────────────────
+    function initTimeline() {
+      const records = getAllRecords();
+      const slider = document.getElementById('journey-slider');
+      const timelineContainer = document.getElementById('timeline-avatar-container');
+
+      if (!slider || !timelineContainer) return;
+
+      const maxDay = records.length > 0 ? Math.max(...records.map(r => r.day), 40) : 40;
+      slider.max = maxDay;
+
+      if (records.length > 0) {
+        const latest = getLatestRecord();
+        slider.value = latest.day;
+      } else {
+        slider.value = 1;
+      }
+
+      // Inicializa avatar da timeline
+      initAvatar(timelineContainer);
+      updateTimelineDisplay(parseInt(slider.value));
+    }
+
+    function handleSliderChange(e) {
+      const day = parseInt(e.target.value);
+      updateTimelineDisplay(day);
+    }
+
+    function updateTimelineDisplay(day) {
+      const records = getAllRecords();
+      const dayLabel = document.getElementById('timeline-day-label');
+      const dateLabel = document.getElementById('timeline-date-label');
+      const weightLabel = document.getElementById('timeline-weight-label');
+      const timelineContainer = document.getElementById('timeline-avatar-container');
+
+      if (dayLabel) dayLabel.textContent = `Dia ${day}`;
+
+      if (records.length === 0) {
+        if (dateLabel) dateLabel.textContent = 'Sem registros';
+        if (weightLabel) weightLabel.innerHTML = '<strong>—</strong> sem dados';
+        return;
+      }
+
+      // Interpola os dados para o dia atual
+      const record = interpolateRecord(day);
+
+      if (dateLabel && record) {
+        dateLabel.textContent = formatDate(record.date) || `Dia ${day}`;
+      }
+
+      if (weightLabel && record) {
+        weightLabel.innerHTML = `<strong>${record.weight.toFixed(1)} kg</strong> neste dia`;
+      }
+
+      // Anima o avatar da timeline
+      if (timelineContainer && record) {
+        const m = {
+          weight: record.weight,
+          height: record.height,
+          waist: record.measurements.waist,
+          hips: record.measurements.hips,
+          arm: record.measurements.arm,
+          belly: record.measurements.belly,
+          thigh: record.measurements.thigh,
+        };
+        animateAvatarToMeasurements(m, {
+          duration: 0.35,
+          ease: 'power2.out',
+          svgRoot: timelineContainer,
+        });
+      }
+    }
+
+    // ── Gráfico ───────────────────────────────────────────────────────────
+    function updateChart() {
+      const canvas = document.getElementById('evolution-chart');
+      if (!canvas) return;
+
+      const data = getChartData(currentMetric);
+
+      if (data.values.length === 0) {
+        const ctx = canvas.getContext('2d');
+        const W = canvas.offsetWidth;
+        const H = canvas.offsetHeight || 220;
+        canvas.width = W;
+        canvas.height = H;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = 'var(--off-white, #FAF9F6)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(126,121,117,0.5)';
+        ctx.font = '13px Poppins, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Registre suas medidas para ver o gráfico', W / 2, H / 2 - 8);
+        ctx.font = '11px Poppins, sans-serif';
+        ctx.fillStyle = 'rgba(126,121,117,0.35)';
+        ctx.fillText('Os dados aparecerão aqui após o primeiro registro.', W / 2, H / 2 + 14);
+        return;
+      }
+
+      renderLineChart(canvas, data, currentMetric);
+    }
+
+    // ── Histórico ─────────────────────────────────────────────────────────
+    function updateHistoryList() {
+      const container = document.getElementById('history-list');
+      if (!container) return;
+
+      const records = [...getAllRecords()].reverse(); // mais recente primeiro
+
+      if (records.length === 0) {
+        container.innerHTML = `
+          <div class="history-empty">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11H5a2 2 0 0 0-2 2v3c0 1.1.9 2 2 2h4m0-7v7m0-7V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H11"/>
+            </svg>
+            <h4>Nenhum registro ainda</h4>
+            <p>Use o formulário ao lado para registrar suas medidas do dia e acompanhar sua evolução.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = records.map(r => {
+        const measures = [];
+        if (r.measurements.waist) measures.push(`C: ${r.measurements.waist}cm`);
+        if (r.measurements.hips)  measures.push(`Q: ${r.measurements.hips}cm`);
+        if (r.measurements.belly) measures.push(`B: ${r.measurements.belly}cm`);
+        if (r.measurements.thigh) measures.push(`Cx: ${r.measurements.thigh}cm`);
+
+        return `
+          <div class="history-record" data-id="${r.id}">
+            <div class="history-day-badge">Dia<br>${r.day}</div>
+            <div class="history-record-info">
+              <div class="history-record-date">${formatDate(r.date)}</div>
+              <div class="history-record-measures">${measures.join(' · ') || 'Medidas não informadas'}</div>
+            </div>
+            <div class="history-record-weight">${r.weight ? r.weight + ' kg' : '—'}</div>
+            <button class="history-delete-btn" onclick="deleteHistoryRecord('${r.id}')" aria-label="Deletar registro">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+              </svg>
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    // Expõe função de delete globalmente (chamada inline no HTML)
+    window.deleteHistoryRecord = function(id) {
+      if (confirm('Apagar este registro?')) {
+        deleteRecord(id);
+        initPage();
+        showToastLocal('Registro removido.', 'info');
+      }
+    };
+
+    // ── Toast Local ───────────────────────────────────────────────────────
+    function showToastLocal(msg, type = 'success') {
+      // Reutiliza o sistema de toast do módulo ui.js se disponível
+      try {
+        import('./assets/js/modules/ui.js').then(m => m.showToast(msg, type));
+      } catch {
+        // Fallback simples
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+          position:fixed;bottom:24px;right:24px;
+          background:var(--sage-green-dark,#6A8267);
+          color:white;padding:14px 20px;
+          border-radius:12px;z-index:9999;
+          font-family:Poppins,sans-serif;font-size:0.9rem;
+          box-shadow:0 8px 24px rgba(0,0,0,0.15);
+          transform:translateY(20px);opacity:0;
+          transition:all 0.3s ease;
+        `;
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => { toast.style.transform='translateY(0)'; toast.style.opacity='1'; }, 50);
+        setTimeout(() => {
+          toast.style.opacity='0';
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      }
+    }
+
+    // Resize observer para redimensionar o gráfico
+    const resizeObserver = new ResizeObserver(() => updateChart());
+    const chartWrapper = document.querySelector('.chart-canvas-wrapper');
+    if (chartWrapper) resizeObserver.observe(chartWrapper);
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" aria-label="Página inicial Leves para Servir">
+        <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+        Leves para Servir
+      </a>
+
+      <nav aria-label="Menu principal">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="sobre.html" class="nav-link">O Movimento</a></li>
+          <li><a href="evolucao.html" class="nav-link active">Minha Evolução</a></li>
+          <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+          <li><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
+          <!-- Ícone preenchido via JS -->
+        </button>
+        <a href="#measurements-section" class="btn btn-primary btn-sm">Registrar Medidas</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="evolution-hero">
+    <div class="container">
+      <div class="hero-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        Avatar Corporal Dinâmico · Jornada dos 40 Dias
+      </div>
+      <h1>Sua Evolução em 40 Dias</h1>
+      <p>Registre suas medidas e veja seu avatar SVG se transformar suavemente, refletindo sua jornada real de saúde e cuidado.</p>
+      <a href="#measurements-section" class="btn btn-primary" style="margin-top: 8px;">
+        Começar Registro
+      </a>
+    </div>
+  </section>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <section id="measurements-section" style="padding: 0 0 80px;">
+    <div class="container">
+      <div class="evolution-layout">
+
+        <!-- COLUNA ESQUERDA: Formulário + Avatar Principal -->
+        <div style="display:flex;flex-direction:column;gap:24px;">
+
+          <!-- Formulário de Medidas -->
+          <div class="evo-card">
+            <div class="evo-card-header">
+              <div class="evo-card-header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="evo-card-title">Registrar Medidas</div>
+                <div class="evo-card-subtitle">Um registro por dia · Dados salvos localmente</div>
+              </div>
+            </div>
+            <div class="evo-card-body">
+              <form class="measurements-form" id="measurements-form" novalidate>
+
+                <!-- Data -->
+                <div class="form-group">
+                  <label for="input-date">
+                    📅 Data do Registro
+                  </label>
+                  <input type="date" id="input-date" class="form-input" required>
+                </div>
+
+                <!-- Peso + Altura -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="input-weight">⚖️ Peso <span class="unit-badge">kg</span></label>
+                    <input type="number" id="input-weight" class="form-input"
+                           min="30" max="250" step="0.1" placeholder="68.5">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-height">📐 Altura <span class="unit-badge">cm</span></label>
+                    <input type="number" id="input-height" class="form-input"
+                           min="120" max="220" step="1" placeholder="165">
+                  </div>
+                </div>
+
+                <!-- Cintura + Quadril -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="input-waist">📏 Cintura <span class="unit-badge">cm</span></label>
+                    <input type="number" id="input-waist" class="form-input"
+                           min="40" max="180" step="0.5" placeholder="72">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-hips">💜 Quadril <span class="unit-badge">cm</span></label>
+                    <input type="number" id="input-hips" class="form-input"
+                           min="60" max="200" step="0.5" placeholder="98">
+                  </div>
+                </div>
+
+                <!-- Barriga + Braço -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="input-belly">🌿 Barriga <span class="unit-badge">cm</span></label>
+                    <input type="number" id="input-belly" class="form-input"
+                           min="40" max="200" step="0.5" placeholder="82">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-arm">💪 Braço <span class="unit-badge">cm</span></label>
+                    <input type="number" id="input-arm" class="form-input"
+                           min="15" max="70" step="0.5" placeholder="30">
+                  </div>
+                </div>
+
+                <!-- Coxa -->
+                <div class="form-group">
+                  <label for="input-thigh">🦵 Coxa <span class="unit-badge">cm</span></label>
+                  <input type="number" id="input-thigh" class="form-input"
+                         min="30" max="100" step="0.5" placeholder="56">
+                </div>
+
+                <!-- Notas -->
+                <div class="form-group">
+                  <label for="input-notes">📝 Observações do dia</label>
+                  <textarea id="input-notes" class="form-input form-textarea"
+                            placeholder="Como você está se sentindo hoje? Alguma conquista?"></textarea>
+                </div>
+
+                <button type="submit" class="form-btn-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                  </svg>
+                  Salvar Medidas do Dia
+                </button>
+
+                <div style="display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
+                  <button type="button" id="demo-data-btn" class="demo-btn">
+                    ✨ Carregar dados de demo
+                  </button>
+                  <button type="button" id="clear-data-btn" class="demo-btn" style="color:#C05C36;border-color:rgba(192,92,54,0.3);">
+                    🗑️ Limpar tudo
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Avatar Principal -->
+          <div class="evo-card">
+            <div class="evo-card-header">
+              <div class="evo-card-header-icon" style="background:var(--gold-light);color:var(--gold-dark);">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>
+                </svg>
+              </div>
+              <div>
+                <div class="evo-card-title">Avatar Atual</div>
+                <div class="evo-card-subtitle">Baseado nas suas medidas reais</div>
+              </div>
+            </div>
+
+            <div class="evo-card-body" style="padding-bottom:0;">
+              <!-- Avatar SVG -->
+              <div style="position:relative;">
+                <div class="avatar-wrapper" id="main-avatar-container">
+                  <!-- SVG injetado via JS -->
+                </div>
+                <div class="avatar-day-badge" id="avatar-day-badge">Dia —</div>
+              </div>
+
+              <!-- IMC -->
+              <div class="bmi-display">
+                <div class="bmi-value" id="bmi-value">—</div>
+                <div class="bmi-label" id="bmi-label">Seu IMC</div>
+              </div>
+            </div>
+
+            <!-- Stats rápidos -->
+            <div class="stats-row">
+              <div class="stat-item">
+                <span class="stat-value" id="stat-weight">—</span>
+                <span class="stat-label">Peso</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="stat-waist">—</span>
+                <span class="stat-label">Cintura</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="stat-hips">—</span>
+                <span class="stat-label">Quadril</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="stat-days">0</span>
+                <span class="stat-label">Registros</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /coluna esquerda -->
+
+        <!-- COLUNA DIREITA: Painéis Analíticos -->
+        <div style="display:flex;flex-direction:column;gap:24px;">
+
+          <!-- Comparação Antes × Atual -->
+          <div class="evo-card comparison-section">
+            <div class="evo-card-header comparison-header">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="evo-card-header-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 0-2 2h-3"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="evo-card-title">Antes × Atual</div>
+                  <div class="evo-card-subtitle" id="comparison-days-label">Dia 1 comparado com hoje</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <div style="font-size:0.8rem;color:var(--warm-gray);">
+                  <span id="progress-days">0</span> dias
+                </div>
+                <div style="font-size:0.8rem;padding:4px 10px;background:var(--sage-green-soft);border-radius:var(--radius-full);color:var(--sage-green-dark);font-weight:500;">
+                  <span id="progress-weight-diff">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Avatares lado a lado -->
+            <div class="comparison-grid" style="padding:24px;">
+              <div class="comparison-avatar">
+                <div class="comparison-avatar-label">🌱 Antes</div>
+                <div class="comparison-avatar-date" id="before-date">—</div>
+                <div class="comparison-avatar-wrapper" id="before-avatar-container"></div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--warm-gray);" id="before-weight">—</div>
+              </div>
+
+              <div class="comparison-divider">
+                <div style="width:1px;flex:1;background:rgba(135,159,132,0.15);"></div>
+                <div class="vs-badge">VS</div>
+                <div style="width:1px;flex:1;background:rgba(135,159,132,0.15);"></div>
+              </div>
+
+              <div class="comparison-avatar">
+                <div class="comparison-avatar-label">✨ Agora</div>
+                <div class="comparison-avatar-date" id="current-date">—</div>
+                <div class="comparison-avatar-wrapper" id="current-avatar-container"></div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--sage-green-dark);" id="current-weight">—</div>
+              </div>
+            </div>
+
+            <!-- Métricas de comparação -->
+            <div style="padding:0 24px 24px;">
+              <div class="comparison-metrics" id="comparison-metrics-list">
+                <!-- Inserido por JS -->
+              </div>
+            </div>
+
+            <!-- Stats de progresso -->
+            <div style="padding:16px 24px;border-top:1px solid rgba(135,159,132,0.08);display:flex;gap:16px;flex-wrap:wrap;">
+              <div style="font-size:0.82rem;color:var(--warm-gray);">
+                Cintura: <strong id="progress-waist-diff" style="color:var(--sage-green-dark);">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Slider -->
+          <div class="evo-card">
+            <div class="evo-card-header">
+              <div class="evo-card-header-icon" style="background:rgba(197,160,89,0.12);color:var(--gold-dark);">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <div class="evo-card-title">Timeline da Jornada</div>
+                <div class="evo-card-subtitle">Arraste para ver qualquer dia</div>
+              </div>
+            </div>
+            <div class="evo-card-body timeline-section" style="background:transparent;border:none;box-shadow:none;">
+              <div class="timeline-label">
+                <span class="day-display" id="timeline-day-label">Dia 1</span>
+                <span class="date-display" id="timeline-date-label">—</span>
+              </div>
+
+              <div class="timeline-avatar-wrapper" id="timeline-avatar-container">
+                <!-- Avatar injetado por JS -->
+              </div>
+
+              <div class="timeline-slider-wrapper">
+                <input type="range" id="journey-slider" class="journey-slider"
+                       min="1" max="40" value="1" step="1"
+                       aria-label="Selecionar dia da jornada">
+                <div class="slider-labels">
+                  <span>Dia 1</span>
+                  <span>Dia 20</span>
+                  <span>Dia 40</span>
+                </div>
+              </div>
+
+              <div class="timeline-weight-display" id="timeline-weight-label">
+                <strong>—</strong> sem dados ainda
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráficos de Evolução -->
+          <div class="evo-card charts-section">
+            <div class="evo-card-header" style="border-bottom:none;padding-bottom:0;">
+              <div class="evo-card-header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="evo-card-title">Gráfico de Evolução</div>
+                <div class="evo-card-subtitle">Visualize sua progressão</div>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="chart-tabs">
+              <button class="chart-tab active" data-metric="weight">⚖️ Peso</button>
+              <button class="chart-tab" data-metric="waist">📏 Cintura</button>
+              <button class="chart-tab" data-metric="belly">🌿 Barriga</button>
+              <button class="chart-tab" data-metric="hips">💜 Quadril</button>
+              <button class="chart-tab" data-metric="thigh">🦵 Coxa</button>
+              <button class="chart-tab" data-metric="arm">💪 Braço</button>
+            </div>
+
+            <div class="chart-canvas-wrapper">
+              <canvas id="evolution-chart" aria-label="Gráfico de evolução das medidas"></canvas>
+            </div>
+          </div>
+
+          <!-- Histórico Completo -->
+          <div class="evo-card history-section">
+            <div class="evo-card-header">
+              <div class="evo-card-header-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                </svg>
+              </div>
+              <div>
+                <div class="evo-card-title">Histórico de Registros</div>
+                <div class="evo-card-subtitle">Todos os seus registros diários</div>
+              </div>
+            </div>
+
+            <div class="history-list" id="history-list">
+              <!-- Inserido por JS -->
+            </div>
+          </div>
+
+        </div><!-- /coluna direita -->
+
+      </div><!-- /evolution-layout -->
+    </div><!-- /container -->
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="margin-bottom: 15px;">
+            <img class="logo-img" src="assets/images/logo.png" alt="Logo Leves para Servir">
+            Leves para Servir
+          </a>
+          <p>Mordomia e autocuidado integral para mulheres que amam e servem ao Senhor.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sobre.html">O Movimento</a></li>
+            <li><a href="evolucao.html">Minha Evolução</a></li>
+            <li><a href="produtos.html">Nossos Produtos</a></li>
+            <li><a href="contato.html">Fale Conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Links Úteis</h4>
+          <ul>
+            <li><a href="index.html#checkin-section">Diário de Hábitos</a></li>
+            <li><a href="index.html#jornada-section">Jornada 40 Dias</a></li>
+            <li><a href="produtos.html?id=creatina">Creatina Pura</a></li>
+            <li><a href="produtos.html?id=levedo">Levedo de Cerveja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Meditação Diária</h4>
+          <div class="footer-verse-card">
+            <blockquote>"Não sabeis que o vosso corpo é o templo do Espírito Santo, que está em vós?"</blockquote>
+            <cite>1 Coríntios 6:19</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Leves para Servir. Todos os direitos reservados.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Acessar Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" class="social-link" aria-label="Contato via WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp bubble -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20projeto%20Leves%20para%20Servir." target="_blank" class="whatsapp-bubble" aria-label="Chamar no WhatsApp" title="Fale Conosco">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+</body>
+</html>

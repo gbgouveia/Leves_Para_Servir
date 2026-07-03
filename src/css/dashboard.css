@@ -1,0 +1,467 @@
+/* ============================================================
+   DASHBOARD — Leves para Servir PWA
+   Cards de métricas, gráficos, jornada, streak
+   ============================================================ */
+
+/* ── Hero Section do Dashboard ────────────────────────────── */
+.dashboard-hero {
+  background: linear-gradient(135deg, var(--brand-soft) 0%, var(--color-neutral-150) 100%);
+  padding: var(--space-8) var(--space-5) var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .dashboard-hero { padding: var(--space-10) var(--space-8) var(--space-8); }
+}
+
+.dashboard-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 200px; height: 200px;
+  background: radial-gradient(ellipse, rgba(197,160,89,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.dashboard-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.dashboard-greeting {
+  flex: 1;
+}
+
+.dashboard-greeting .time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+  background: rgba(135, 159, 132, 0.12);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+}
+
+.dashboard-greeting h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: var(--font-light);
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.dashboard-greeting .day-counter {
+  font-size: var(--text-base);
+  color: var(--text-tertiary);
+  margin-top: var(--space-2);
+}
+
+.dashboard-greeting .day-counter strong {
+  color: var(--gold);
+  font-weight: var(--font-semibold);
+}
+
+/* Journey Progress Bar no Hero */
+.journey-progress-inline {
+  margin-top: var(--space-5);
+}
+
+.journey-progress-inline .progress-bar {
+  height: 6px;
+  background: rgba(135, 159, 132, 0.15);
+}
+
+.journey-progress-inline .progress-bar-fill {
+  background: linear-gradient(90deg, var(--brand-primary), var(--gold));
+}
+
+.journey-progress-inline .progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-2);
+}
+
+/* ── Métricas Grid ────────────────────────────────────────── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  padding: 0 var(--space-5);
+}
+
+@media (min-width: 480px) {
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+}
+
+@media (min-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0 var(--space-8);
+  }
+}
+
+/* ── Seção de Seção ───────────────────────────────────────── */
+.dashboard-section {
+  padding: var(--space-6) var(--space-5) 0;
+}
+
+@media (min-width: 768px) {
+  .dashboard-section { padding: var(--space-8) var(--space-8) 0; }
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-regular);
+  color: var(--text-primary);
+}
+
+.section-action {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--brand-dark);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.section-action:hover { opacity: 0.7; }
+.section-action svg { width: 14px; height: 14px; }
+
+/* ── Card de Gráfico ──────────────────────────────────────── */
+.chart-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-default);
+  overflow: hidden;
+}
+
+.chart-card-header {
+  padding: var(--space-5) var(--space-5) 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.chart-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-regular);
+  color: var(--text-primary);
+}
+
+.chart-card-period {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.chart-period-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg-surface-3);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.chart-period-tab {
+  padding: 5px 10px;
+  border-radius: calc(var(--radius-sm) - 2px);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.chart-period-tab.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.chart-canvas-container {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  height: 200px;
+}
+
+@media (min-width: 768px) {
+  .chart-canvas-container { height: 240px; }
+}
+
+.chart-canvas-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Chart stat abaixo do gráfico */
+.chart-stats-row {
+  display: flex;
+  gap: var(--space-5);
+  padding: 0 var(--space-5) var(--space-5);
+  border-top: 1px solid var(--border-default);
+  padding-top: var(--space-4);
+}
+
+.chart-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chart-stat-value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-regular);
+  color: var(--text-primary);
+}
+
+.chart-stat-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+/* ── Card de Check-in Rápido ──────────────────────────────── */
+.quick-checkin-card {
+  background: linear-gradient(135deg, var(--brand-dark), var(--color-sage-700));
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  color: var(--color-neutral-0);
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-checkin-card::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.quick-checkin-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30%; left: 20%;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.quick-checkin-content { position: relative; z-index: 1; }
+
+.quick-checkin-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-light);
+  color: var(--color-neutral-0);
+  margin-bottom: var(--space-2);
+}
+
+.quick-checkin-subtitle {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--space-5);
+}
+
+.quick-checkin-items {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.quick-checkin-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 52px;
+}
+
+.quick-checkin-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 2px solid transparent;
+}
+
+.quick-checkin-item-icon.done {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.quick-checkin-item-label {
+  font-size: 9px;
+  font-weight: var(--font-medium);
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+/* ── Streak Card ──────────────────────────────────────────── */
+.streak-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-default);
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.streak-info {
+  flex: 1;
+}
+
+.streak-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: var(--font-light);
+  color: var(--gold);
+  line-height: 1;
+}
+
+.streak-label {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.streak-best {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: var(--space-2);
+}
+
+.streak-best strong { color: var(--text-secondary); }
+
+/* ── Mini Gráfico Semanal (dots) ─────────────────────────── */
+.week-dots {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.week-dot-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.week-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-neutral-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.week-dot.completed {
+  background: var(--brand-primary);
+}
+
+.week-dot.today {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+}
+
+.week-dot svg {
+  width: 14px;
+  height: 14px;
+  stroke: white;
+}
+
+.week-dot-label {
+  font-size: 9px;
+  color: var(--text-tertiary);
+  font-weight: var(--font-medium);
+}
+
+/* ── Devocional Card ──────────────────────────────────────── */
+.devotional-card {
+  background: linear-gradient(135deg, var(--gold-soft), #FFF8EE);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(197, 160, 89, 0.15);
+  padding: var(--space-5);
+  position: relative;
+  overflow: hidden;
+}
+
+.devotional-card::before {
+  content: '✦';
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-5);
+  font-size: 2rem;
+  color: rgba(197, 160, 89, 0.15);
+  line-height: 1;
+}
+
+.devotional-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+  margin-bottom: var(--space-3);
+}
+
+.devotional-verse {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-3);
+}
+
+.devotional-reference {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-gold-600);
+}

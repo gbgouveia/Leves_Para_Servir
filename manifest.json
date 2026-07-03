@@ -1,0 +1,58 @@
+{
+  "name": "Leves para Servir",
+  "short_name": "Leves",
+  "description": "Plataforma de saúde e espiritualidade feminina cristã — Jornada dos 40 Dias",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF9F6",
+  "theme_color": "#879F84",
+  "lang": "pt-BR",
+  "scope": "/",
+  "id": "leves-para-servir-pwa",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check-in Diário",
+      "short_name": "Check-in",
+      "description": "Registrar check-in do dia",
+      "url": "/#checkin",
+      "icons": [{ "src": "assets/images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Minha Evolução",
+      "short_name": "Evolução",
+      "description": "Ver avatar e evolução corporal",
+      "url": "/#avatar",
+      "icons": [{ "src": "assets/images/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

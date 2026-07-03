@@ -1,0 +1,142 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Funções Auxiliares ───────────────────────────────────────────────
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)/profile).data.role == 'admin';
+    }
+
+    function isValidMeasurement(data) {
+      return data.keys().hasAll(['date', 'timestamp']) &&
+        data.weight is number &&
+        data.weight > 0 && data.weight < 500;
+    }
+
+    function isValidCheckin(data) {
+      return data.keys().hasAll(['date', 'period', 'timestamp']) &&
+        data.period in ['morning', 'night'];
+    }
+
+    // ── Dados Privados da Usuária ────────────────────────────────────────
+    // REGRA CRÍTICA: nenhuma usuária acessa dados de outra
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // Perfil da usuária
+      match /profile {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          request.resource.data.keys().hasAll(['name', 'email', 'createdAt']);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+
+      // Medidas corporais
+      match /measurements/{measurementId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidMeasurement(request.resource.data);
+        allow update: if isOwner(userId) && isValidMeasurement(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      // Check-ins diários
+      match /checkins/{checkinId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidCheckin(request.resource.data);
+        allow update: if isOwner(userId);
+        allow delete: if isOwner(userId);
+      }
+
+      // Jornada dos 40 dias
+      match /journey/{dayId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+          request.resource.data.day is number &&
+          request.resource.data.day >= 1 &&
+          request.resource.data.day <= 40;
+        allow delete: if isOwner(userId);
+      }
+
+      // Conquistas
+      match /achievements/{achievementId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if false; // Conquistas são imutáveis
+        allow delete: if false;  // Não se apagam conquistas
+      }
+
+      // Favoritos de produtos
+      match /favorites/{productId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Carrinho de compras
+      match /cart/{itemId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // ── Produtos (Catálogo) ──────────────────────────────────────────────
+    // Leitura pública, escrita apenas por admins
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+
+      // Avaliações de produtos
+      match /reviews/{reviewId} {
+        allow read: if true;
+        allow create: if isAuthenticated() &&
+          request.auth.uid == request.resource.data.userId;
+        allow update: if isAuthenticated() &&
+          request.auth.uid == resource.data.userId;
+        allow delete: if isAuthenticated() &&
+          (request.auth.uid == resource.data.userId || isAdmin());
+      }
+    }
+
+    // ── Conteúdo da Jornada (Devocionais, Versículos) ───────────────────
+    // Leitura autenticada, escrita apenas admins
+    match /journey_content/{dayId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ── Versículos ───────────────────────────────────────────────────────
+    match /verses/{verseId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ── Desafios ─────────────────────────────────────────────────────────
+    match /challenges/{challengeId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ── Banners / Configuração global ────────────────────────────────────
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── Admin Analytics (relatórios — nunca expõe dados individuais) ─────
+    match /analytics/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ── Bloqueia tudo que não foi explicitamente permitido ───────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
