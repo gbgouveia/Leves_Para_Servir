@@ -215,7 +215,7 @@ export async function deleteDocument(collection, docId) {
 export function subscribeCollection(collection, callback) {
   if (!_db) {
     // Fallback: leitura única
-    localGetAll(collection).then(callback);
+    setTimeout(() => callback(localGetAll(collection)), 0);
     return () => {};
   }
 

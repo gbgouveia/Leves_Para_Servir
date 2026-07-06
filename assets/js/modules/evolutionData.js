@@ -1,70 +1,38 @@
-/**
- * Módulo de Gerenciamento de Dados — Evolução Corporal
- * Leves para Servir — Sistema de Avatar Dinâmico
- *
- * Armazenamento atual: LocalStorage
- * Preparado para: Firebase Firestore (futura integração via firebase-service.js)
- */
+import { getCollection, setDocument, deleteDocument, subscribeCollection } from '../../../src/js/firebase/firestore.service.js';
 
-const STORAGE_KEY = 'lps_evolution_records';
 const JOURNEY_START_KEY = 'lps_journey_start_date';
+let _records = [];
+let _onUpdateCallback = null;
+let _unsubscribe = null;
 
-// ─── Estrutura de um Registro ──────────────────────────────────────────────
-/**
- * @typedef {Object} BodyMeasurements
- * @property {number} waist   - Cintura em cm
- * @property {number} hips    - Quadril em cm
- * @property {number} arm     - Braço (circunferência) em cm
- * @property {number} belly   - Barriga (abdômen) em cm
- * @property {number} thigh   - Coxa em cm
- */
+// ─── Inicialização e Inscrição em Tempo Real ────────────────────────────────
+export async function initEvolutionData(onUpdate) {
+  _onUpdateCallback = onUpdate;
+  
+  if (_unsubscribe) _unsubscribe();
 
-/**
- * @typedef {Object} EvolutionRecord
- * @property {string} id          - ID único (timestamp)
- * @property {string} date        - Data ISO (YYYY-MM-DD)
- * @property {number} day         - Dia da jornada (1-40+)
- * @property {number} weight      - Peso em kg
- * @property {number} height      - Altura em cm
- * @property {BodyMeasurements} measurements - Medidas corporais
- * @property {string} notes       - Observações opcionais
- * @property {number} createdAt   - Timestamp de criação
- */
+  _unsubscribe = subscribeCollection('evolution_records', (records) => {
+    _records = records.sort((a, b) => new Date(a.date) - new Date(b.date));
+    if (_onUpdateCallback) _onUpdateCallback(_records);
+  });
 
-// ─── API Principal ─────────────────────────────────────────────────────────
-
-/**
- * Retorna todos os registros ordenados por data (mais antigo primeiro)
- * @returns {EvolutionRecord[]}
- */
-export function getAllRecords() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const records = raw ? JSON.parse(raw) : [];
-    return records.sort((a, b) => new Date(a.date) - new Date(b.date));
-  } catch (e) {
-    console.error('[EvolutionData] Erro ao ler registros:', e);
-    return [];
-  }
+  // Aguarda carregamento inicial
+  const initialData = await getCollection('evolution_records');
+  _records = initialData.sort((a, b) => new Date(a.date) - new Date(b.date));
+  return _records;
 }
 
-/**
- * Salva um novo registro de medidas
- * @param {Object} data - Dados do formulário
- * @returns {{ success: boolean, record?: EvolutionRecord, error?: string }}
- */
-export function saveRecord(data) {
-  try {
-    const records = getAllRecords();
+// ─── API Principal ─────────────────────────────────────────────────────────
+export function getAllRecords() {
+  return _records;
+}
 
-    // Determina o dia da jornada
+export async function saveRecord(data) {
+  try {
     const journeyDay = calculateJourneyDay(data.date);
 
-    // Verifica se já existe um registro para essa data (substitui)
-    const existingIndex = records.findIndex(r => r.date === data.date);
-
     const record = {
-      id: data.date, // Data como ID único (um registro por dia)
+      id: data.date,
       date: data.date,
       day: journeyDay,
       weight: parseFloat(data.weight) || 0,
@@ -77,112 +45,71 @@ export function saveRecord(data) {
         thigh: parseFloat(data.thigh) || 0,
       },
       notes: data.notes || '',
-      createdAt: Date.now(),
     };
 
-    if (existingIndex !== -1) {
-      records[existingIndex] = record;
-    } else {
-      records.push(record);
-    }
+    await setDocument('evolution_records', data.date, record);
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-
-    // Garante que a data de início da jornada seja registrada
     if (!getJourneyStartDate()) {
       setJourneyStartDate(data.date);
     }
 
+    const initialData = await getCollection('evolution_records');
+    _records = initialData.sort((a, b) => new Date(a.date) - new Date(b.date));
+    if (_onUpdateCallback) _onUpdateCallback(_records);
+
     return { success: true, record };
   } catch (e) {
-    console.error('[EvolutionData] Erro ao salvar registro:', e);
+    console.error('[EvolutionData] Erro ao salvar registro no Firestore:', e);
     return { success: false, error: e.message };
   }
 }
 
-/**
- * Deleta um registro por ID (data)
- * @param {string} id
- * @returns {boolean}
- */
-export function deleteRecord(id) {
+export async function deleteRecord(id) {
   try {
-    const records = getAllRecords().filter(r => r.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    await deleteDocument('evolution_records', id);
+    const initialData = await getCollection('evolution_records');
+    _records = initialData.sort((a, b) => new Date(a.date) - new Date(b.date));
+    if (_onUpdateCallback) _onUpdateCallback(_records);
     return true;
   } catch (e) {
-    console.error('[EvolutionData] Erro ao deletar registro:', e);
+    console.error('[EvolutionData] Erro ao deletar registro no Firestore:', e);
     return false;
   }
 }
 
-/**
- * Retorna o primeiro registro (Dia 1 / "Antes")
- * @returns {EvolutionRecord|null}
- */
 export function getFirstRecord() {
-  const records = getAllRecords();
-  return records.length > 0 ? records[0] : null;
+  return _records.length > 0 ? _records[0] : null;
 }
 
-/**
- * Retorna o último registro (estado atual)
- * @returns {EvolutionRecord|null}
- */
 export function getLatestRecord() {
-  const records = getAllRecords();
-  return records.length > 0 ? records[records.length - 1] : null;
+  return _records.length > 0 ? _records[_records.length - 1] : null;
 }
 
-/**
- * Retorna o registro de um dia específico da jornada
- * @param {number} day
- * @returns {EvolutionRecord|null}
- */
 export function getRecordByDay(day) {
-  const records = getAllRecords();
-  return records.find(r => r.day === day) || null;
+  return _records.find(r => r.day === day) || null;
 }
 
-/**
- * Retorna o registro mais próximo de um dia específico
- * Usado para interpolar o avatar na timeline
- * @param {number} day
- * @returns {EvolutionRecord|null}
- */
 export function getClosestRecord(day) {
-  const records = getAllRecords();
-  if (records.length === 0) return null;
-
-  return records.reduce((closest, current) => {
+  if (_records.length === 0) return null;
+  return _records.reduce((closest, current) => {
     const currentDiff = Math.abs(current.day - day);
     const closestDiff = Math.abs(closest.day - day);
     return currentDiff < closestDiff ? current : closest;
   });
 }
 
-/**
- * Interpolação entre dois registros para um dado dia
- * Permite mostrar valores estimados entre dois pontos de dados reais
- * @param {number} day
- * @returns {EvolutionRecord|null}
- */
 export function interpolateRecord(day) {
-  const records = getAllRecords();
-  if (records.length === 0) return null;
-  if (records.length === 1) return records[0];
+  if (_records.length === 0) return null;
+  if (_records.length === 1) return _records[0];
 
-  // Encontra o registro anterior e posterior ao dia solicitado
-  const before = [...records].reverse().find(r => r.day <= day);
-  const after = records.find(r => r.day >= day);
+  const before = [..._records].reverse().find(r => r.day <= day);
+  const after = _records.find(r => r.day >= day);
 
   if (!before) return after;
   if (!after) return before;
   if (before.day === after.day) return before;
 
-  // Fator de interpolação linear [0, 1]
   const t = (day - before.day) / (after.day - before.day);
-
   const lerp = (a, b) => a + (b - a) * t;
 
   return {
@@ -199,10 +126,6 @@ export function interpolateRecord(day) {
   };
 }
 
-/**
- * Calcula estatísticas de progresso entre início e atualidade
- * @returns {Object|null}
- */
 export function getProgressStats() {
   const first = getFirstRecord();
   const latest = getLatestRecord();
@@ -224,18 +147,11 @@ export function getProgressStats() {
   };
 }
 
-/**
- * Retorna os dados para o gráfico de evolução
- * @param {'weight'|'waist'|'hips'|'belly'|'thigh'|'arm'} metric
- * @returns {{ days: number[], values: number[], dates: string[] }}
- */
 export function getChartData(metric = 'weight') {
-  const records = getAllRecords();
-
   return {
-    days: records.map(r => r.day),
-    dates: records.map(r => formatDate(r.date)),
-    values: records.map(r => {
+    days: _records.map(r => r.day),
+    dates: _records.map(r => formatDate(r.date)),
+    values: _records.map(r => {
       if (metric === 'weight') return r.weight;
       return r.measurements[metric] || 0;
     }),
@@ -252,16 +168,13 @@ export function setJourneyStartDate(date) {
   localStorage.setItem(JOURNEY_START_KEY, date);
 }
 
-export function clearAllData() {
-  localStorage.removeItem(STORAGE_KEY);
+export async function clearAllData() {
+  for (const record of _records) {
+    await deleteDocument('evolution_records', record.id);
+  }
   localStorage.removeItem(JOURNEY_START_KEY);
 }
 
-/**
- * Calcula o dia da jornada com base na data de início
- * @param {string} date - Data no formato YYYY-MM-DD
- * @returns {number}
- */
 function calculateJourneyDay(date) {
   const startDate = getJourneyStartDate();
   if (!startDate) return 1;
@@ -273,34 +186,21 @@ function calculateJourneyDay(date) {
   return Math.max(1, diffDays + 1);
 }
 
-/**
- * Formata data YYYY-MM-DD para DD/MM/YYYY
- * @param {string} dateStr
- * @returns {string}
- */
 export function formatDate(dateStr) {
   if (!dateStr) return '';
   const [y, m, d] = dateStr.split('-');
   return `${d}/${m}/${y}`;
 }
 
-/**
- * Retorna a data de hoje no formato YYYY-MM-DD
- * @returns {string}
- */
 export function getTodayDateString() {
   return new Date().toISOString().split('T')[0];
 }
 
-/**
- * Gera registros de demonstração para teste
- * Simula uma jornada de 10 dias com evolução progressiva
- */
-export function generateDemoData() {
-  clearAllData();
+export async function generateDemoData() {
+  await clearAllData();
 
   const startDate = new Date();
-  startDate.setDate(startDate.getDate() - 9); // Começa 9 dias atrás
+  startDate.setDate(startDate.getDate() - 9);
 
   const startValues = {
     weight: 72,
@@ -319,9 +219,8 @@ export function generateDemoData() {
     date.setDate(date.getDate() + i);
     const dateStr = date.toISOString().split('T')[0];
 
-    // Simula redução gradual das medidas
     const factor = i * 0.5;
-    saveRecord({
+    await saveRecord({
       date: dateStr,
       weight: (startValues.weight - factor * 0.3).toFixed(1),
       height: startValues.height,

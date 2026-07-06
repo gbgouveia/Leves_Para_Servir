@@ -23,6 +23,16 @@
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/evolution.css">
 
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
   <!-- GSAP via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
@@ -37,42 +47,40 @@
       getFirstRecord, getLatestRecord, getClosestRecord,
       interpolateRecord, getProgressStats, getChartData,
       getJourneyStartDate, setJourneyStartDate,
-      generateDemoData, formatDate, getTodayDateString
+      generateDemoData, formatDate, getTodayDateString,
+      initEvolutionData
     } from './assets/js/modules/evolutionData.js';
 
-    import {
-      AVATAR_SVG, initAvatar, animateAvatarToMeasurements,
-      setAvatarToMeasurements, resetAvatarToBase, animateAvatarBetween,
-      calculateBMI, calculateScaleFactors
-    } from './assets/js/modules/bodyAvatar.js';
+    import { Evolution3D } from './assets/js/modules/evolution3d/Evolution3D.js';
 
     import {
       renderLineChart, renderProgressBars, METRICS_CONFIG
     } from './assets/js/modules/evolutionChart.js';
 
+    import { runFirebaseTest } from './assets/js/modules/debug/firebaseTest.js';
+
     // ── State ─────────────────────────────────────────────────────────────
     let currentMetric = 'weight';
-    let timelineAvatar = null;
-    let mainAvatar = null;
-    let beforeAvatar = null;
-    let currentAvatar = null;
+    let timelineEvolution = null;
+    let mainEvolution = null;
+    let beforeEvolution = null;
+    let currentEvolution = null;
+    
+    const MODEL_URL = 'assets/models/avatar-feminino.glb';
 
     // ── Init ──────────────────────────────────────────────────────────────
     document.addEventListener('DOMContentLoaded', () => {
-      // Aguarda GSAP carregar
       setTimeout(() => {
-        initPage();
+        initPageData();
+        runFirebaseTest();
       }, 150);
 
-      // Data de hoje no formulário
       const dateInput = document.getElementById('input-date');
       if (dateInput) dateInput.value = getTodayDateString();
 
-      // Escuta formulário
       const form = document.getElementById('measurements-form');
       if (form) form.addEventListener('submit', handleFormSubmit);
 
-      // Tabs de gráfico
       document.querySelectorAll('.chart-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
@@ -82,41 +90,44 @@
         });
       });
 
-      // Slider de timeline
       const slider = document.getElementById('journey-slider');
       if (slider) {
         slider.addEventListener('input', handleSliderChange);
       }
 
-      // Demo data button
       const demoBtn = document.getElementById('demo-data-btn');
       if (demoBtn) {
-        demoBtn.addEventListener('click', () => {
+        demoBtn.addEventListener('click', async () => {
           if (confirm('Isso irá apagar todos os dados atuais e inserir dados de demonstração. Continuar?')) {
-            generateDemoData();
-            initPage();
+            await generateDemoData();
             showToastLocal('Dados de demonstração carregados! 🎉', 'success');
           }
         });
       }
 
-      // Limpar dados
       const clearBtn = document.getElementById('clear-data-btn');
       if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
+        clearBtn.addEventListener('click', async () => {
           if (confirm('Tem certeza que deseja apagar todos os registros de evolução?')) {
-            import('./assets/js/modules/evolutionData.js').then(m => {
-              m.clearAllData();
-              initPage();
-              showToastLocal('Dados apagados.', 'info');
-            });
+            const m = await import('./assets/js/modules/evolutionData.js');
+            await m.clearAllData();
+            showToastLocal('Dados apagados.', 'info');
           }
         });
       }
     });
 
-    // ── Inicializa toda a página ──────────────────────────────────────────
-    function initPage() {
+    // ── Inicializa Dados ──────────────────────────────────────────────────
+    async function initPageData() {
+      // Inicia a escuta no Firestore e renderiza tudo ao carregar
+      await initEvolutionData((records) => {
+        renderEvolutionUI();
+      });
+      // Primeira renderização
+      renderEvolutionUI();
+    }
+
+    async function renderEvolutionUI() {
       const records = getAllRecords();
       const latest = getLatestRecord();
       const first = getFirstRecord();
@@ -124,34 +135,28 @@
       // Avatar principal
       const mainContainer = document.getElementById('main-avatar-container');
       if (mainContainer) {
-        initAvatar(mainContainer);
-        mainAvatar = mainContainer.querySelector('#body-avatar-svg');
+        if (!mainEvolution) {
+          mainContainer.innerHTML = '';
+          mainEvolution = new Evolution3D(mainContainer, { autoRotate: true });
+          await mainEvolution.init(MODEL_URL);
+        }
         if (latest) {
-          const m = { ...latest.measurements, weight: latest.weight, height: latest.height };
-          setTimeout(() => animateAvatarToMeasurements(m, { duration: 1.6, ease: 'power3.out', svgRoot: mainContainer }), 200);
+          mainEvolution.updateData(latest);
 
-          // IMC
           const bmiData = calculateBMI(latest.weight, latest.height);
           const bmiEl = document.getElementById('bmi-value');
           const bmiLabelEl = document.getElementById('bmi-label');
           if (bmiEl) { bmiEl.textContent = bmiData.imc; bmiEl.style.color = bmiData.color; }
           if (bmiLabelEl) { bmiLabelEl.textContent = bmiData.category; bmiLabelEl.style.color = bmiData.color; }
 
-          // Badge do dia
           const dayBadge = document.getElementById('avatar-day-badge');
           if (dayBadge) dayBadge.textContent = `Dia ${latest.day}`;
 
-          // Stats rápidos
           document.getElementById('stat-weight').textContent = `${latest.weight} kg`;
           document.getElementById('stat-waist').textContent = `${latest.measurements.waist} cm`;
           document.getElementById('stat-hips').textContent = `${latest.measurements.hips} cm`;
           document.getElementById('stat-days').textContent = records.length;
         } else {
-          resetAvatarToBase({ svgRoot: mainContainer });
-          // Limpa IMC
-          const bmiEl = document.getElementById('bmi-value');
-          if (bmiEl) { bmiEl.textContent = '—'; bmiEl.style.color = ''; }
-          document.getElementById('bmi-label').textContent = 'Sem dados';
           document.getElementById('avatar-day-badge').textContent = 'Dia —';
           document.getElementById('stat-weight').textContent = '—';
           document.getElementById('stat-waist').textContent = '—';
@@ -163,14 +168,16 @@
       // Avatar "Antes"
       const beforeContainer = document.getElementById('before-avatar-container');
       if (beforeContainer) {
-        initAvatar(beforeContainer);
+        if (!beforeEvolution) {
+          beforeContainer.innerHTML = '';
+          beforeEvolution = new Evolution3D(beforeContainer, { autoRotate: false });
+          await beforeEvolution.init(MODEL_URL);
+        }
         if (first) {
-          const m = { ...first.measurements, weight: first.weight, height: first.height };
-          setTimeout(() => setAvatarToMeasurements(m, { svgRoot: beforeContainer }), 100);
+          beforeEvolution.updateData(first, true);
           document.getElementById('before-date').textContent = formatDate(first.date);
           document.getElementById('before-weight').textContent = `${first.weight} kg`;
         } else {
-          resetAvatarToBase({ svgRoot: beforeContainer });
           document.getElementById('before-date').textContent = 'Sem dados';
           document.getElementById('before-weight').textContent = '—';
         }
@@ -179,39 +186,40 @@
       // Avatar "Atual"
       const currentContainer = document.getElementById('current-avatar-container');
       if (currentContainer) {
-        initAvatar(currentContainer);
-        if (latest && first && latest.id !== first.id) {
-          const m = { ...latest.measurements, weight: latest.weight, height: latest.height };
-          setTimeout(() => setAvatarToMeasurements(m, { svgRoot: currentContainer }), 100);
-          document.getElementById('current-date').textContent = formatDate(latest.date);
-          document.getElementById('current-weight').textContent = `${latest.weight} kg`;
-        } else if (latest) {
-          const m = { ...latest.measurements, weight: latest.weight, height: latest.height };
-          setTimeout(() => setAvatarToMeasurements(m, { svgRoot: currentContainer }), 100);
+        if (!currentEvolution) {
+          currentContainer.innerHTML = '';
+          currentEvolution = new Evolution3D(currentContainer, { autoRotate: false });
+          await currentEvolution.init(MODEL_URL);
+        }
+        if (latest) {
+          currentEvolution.updateData(latest, true);
           document.getElementById('current-date').textContent = formatDate(latest.date);
           document.getElementById('current-weight').textContent = `${latest.weight} kg`;
         } else {
-          resetAvatarToBase({ svgRoot: currentContainer });
           document.getElementById('current-date').textContent = 'Sem dados';
           document.getElementById('current-weight').textContent = '—';
         }
       }
 
-      // Métricas de comparação
       updateComparisonMetrics();
-
-      // Timeline
       initTimeline();
-
-      // Gráfico
       updateChart();
-
-      // Histórico
       updateHistoryList();
     }
 
+    function calculateBMI(weight, height) {
+      if (!weight || !height) return { imc: '—', category: 'Sem dados', color: 'var(--warm-gray)' };
+      const h = height / 100;
+      const imc = (weight / (h * h)).toFixed(1);
+      let cat = 'Normal', col = 'var(--sage-green-dark)';
+      if (imc < 18.5) { cat = 'Abaixo'; col = 'var(--gold-dark)'; }
+      else if (imc >= 25 && imc < 30) { cat = 'Sobrepeso'; col = '#c58d59'; }
+      else if (imc >= 30) { cat = 'Obesidade'; col = '#C05C36'; }
+      return { imc, category: cat, color: col };
+    }
+
     // ── Formulário de Medidas ─────────────────────────────────────────────
-    function handleFormSubmit(e) {
+    async function handleFormSubmit(e) {
       e.preventDefault();
 
       const date = document.getElementById('input-date').value;
@@ -234,13 +242,12 @@
         return;
       }
 
-      const result = saveRecord(data);
+      const result = await saveRecord(data);
 
       if (result.success) {
         showToastLocal(`Medidas do Dia ${result.record.day} salvas com sucesso! ✨`, 'success');
         e.target.reset();
         document.getElementById('input-date').value = getTodayDateString();
-        initPage();
       } else {
         showToastLocal('Erro ao salvar. Tente novamente.', 'error');
       }
@@ -290,7 +297,6 @@
           </div>`;
       }).join('');
 
-      // Stats do painel de progresso
       document.getElementById('progress-days').textContent = stats.daysElapsed;
       document.getElementById('progress-weight-diff').textContent =
         `${stats.weightDiff >= 0 ? '+' : ''}${stats.weightDiff} kg`;
@@ -299,7 +305,7 @@
     }
 
     // ── Timeline ──────────────────────────────────────────────────────────
-    function initTimeline() {
+    async function initTimeline() {
       const records = getAllRecords();
       const slider = document.getElementById('journey-slider');
       const timelineContainer = document.getElementById('timeline-avatar-container');
@@ -316,8 +322,12 @@
         slider.value = 1;
       }
 
-      // Inicializa avatar da timeline
-      initAvatar(timelineContainer);
+      if (!timelineEvolution) {
+        timelineContainer.innerHTML = '';
+        timelineEvolution = new Evolution3D(timelineContainer, { autoRotate: false });
+        await timelineEvolution.init(MODEL_URL);
+      }
+      
       updateTimelineDisplay(parseInt(slider.value));
     }
 
@@ -331,7 +341,6 @@
       const dayLabel = document.getElementById('timeline-day-label');
       const dateLabel = document.getElementById('timeline-date-label');
       const weightLabel = document.getElementById('timeline-weight-label');
-      const timelineContainer = document.getElementById('timeline-avatar-container');
 
       if (dayLabel) dayLabel.textContent = `Dia ${day}`;
 
@@ -341,7 +350,6 @@
         return;
       }
 
-      // Interpola os dados para o dia atual
       const record = interpolateRecord(day);
 
       if (dateLabel && record) {
@@ -352,22 +360,8 @@
         weightLabel.innerHTML = `<strong>${record.weight.toFixed(1)} kg</strong> neste dia`;
       }
 
-      // Anima o avatar da timeline
-      if (timelineContainer && record) {
-        const m = {
-          weight: record.weight,
-          height: record.height,
-          waist: record.measurements.waist,
-          hips: record.measurements.hips,
-          arm: record.measurements.arm,
-          belly: record.measurements.belly,
-          thigh: record.measurements.thigh,
-        };
-        animateAvatarToMeasurements(m, {
-          duration: 0.35,
-          ease: 'power2.out',
-          svgRoot: timelineContainer,
-        });
+      if (timelineEvolution && record) {
+        timelineEvolution.updateData(record);
       }
     }
 
@@ -405,7 +399,7 @@
       const container = document.getElementById('history-list');
       if (!container) return;
 
-      const records = [...getAllRecords()].reverse(); // mais recente primeiro
+      const records = [...getAllRecords()].reverse(); 
 
       if (records.length === 0) {
         container.innerHTML = `
@@ -443,22 +437,18 @@
       }).join('');
     }
 
-    // Expõe função de delete globalmente (chamada inline no HTML)
-    window.deleteHistoryRecord = function(id) {
+    window.deleteHistoryRecord = async function(id) {
       if (confirm('Apagar este registro?')) {
-        deleteRecord(id);
-        initPage();
+        await deleteRecord(id);
         showToastLocal('Registro removido.', 'info');
       }
     };
 
     // ── Toast Local ───────────────────────────────────────────────────────
     function showToastLocal(msg, type = 'success') {
-      // Reutiliza o sistema de toast do módulo ui.js se disponível
       try {
         import('./assets/js/modules/ui.js').then(m => m.showToast(msg, type));
       } catch {
-        // Fallback simples
         const toast = document.createElement('div');
         toast.style.cssText = `
           position:fixed;bottom:24px;right:24px;
@@ -480,7 +470,6 @@
       }
     }
 
-    // Resize observer para redimensionar o gráfico
     const resizeObserver = new ResizeObserver(() => updateChart());
     const chartWrapper = document.querySelector('.chart-canvas-wrapper');
     if (chartWrapper) resizeObserver.observe(chartWrapper);
